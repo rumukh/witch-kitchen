@@ -38,6 +38,8 @@ LICENSE_ACE = ("Generated locally with ACE-Step 1.5 (Apache-2.0 code/weights; ge
 LICENSE_TTS = ("Synthesized with Azure AI Speech neural TTS under the project's Azure subscription; Microsoft "
                "terms permit commercial use of synthesized output. Slice-only per Q40: release voices need PM "
                "approval (live voice or PM-approved synthesis).")
+VOICE_NOTE = ("Voice cues carry a locale: each whisper line ID has one take per text locale in "
+              "assets/audio/voice/<locale>/<id>.ogg|m4a; the game plays the takes of the current language.")
 
 
 def run(cmd):
@@ -88,8 +90,10 @@ def seam_check(x):
 
 def encode(master, dest_base, kind, channels):
     q, abr, _ = ENC[kind]
-    ogg = dest_base.with_suffix(".ogg")
-    m4a = dest_base.with_suffix(".m4a")
+    # Append the extension: IDs such as whisper.tutorial.ramen contain dots, and with_suffix()
+    # would map every whisper.tutorial.* cue onto the same whisper.tutorial.ogg.
+    ogg = dest_base.with_name(dest_base.name + ".ogg")
+    m4a = dest_base.with_name(dest_base.name + ".m4a")
     run(["ffmpeg", "-hide_banner", "-y", "-i", str(master), "-ac", str(channels), "-ar", str(SR),
          "-c:a", "libvorbis", "-q:a", str(q), "-map_metadata", "-1", str(ogg)])
     run(["ffmpeg", "-hide_banner", "-y", "-i", str(master), "-ac", str(channels), "-ar", str(SR),
@@ -119,10 +123,12 @@ def prepare(src, kind, channels, tmpdir, peak_limit=None):
     return out
 
 
-def build_entry(id_, kind, bus, src, repo, tmpdir, loop, extra):
+def build_entry(id_, kind, bus, src, repo, tmpdir, loop, extra, locale=None):
+    """`locale` marks a spoken take: its files go to assets/audio/<kind>/<locale>/ and the cue
+    carries the locale, so the same line ID can exist once per language."""
     channels = ENC[kind][2]
     master = prepare(src, kind, channels, tmpdir)
-    dest_dir = repo / "assets" / "audio" / FOLDER[kind]
+    dest_dir = repo / "assets" / "audio" / FOLDER[kind] / (locale or "")
     dest_dir.mkdir(parents=True, exist_ok=True)
     ogg, m4a = encode(master, dest_dir / id_, kind, channels)
     dec = decode(ogg, channels)
@@ -130,7 +136,7 @@ def build_entry(id_, kind, bus, src, repo, tmpdir, loop, extra):
     n_master = sf.info(master).frames
     i, tp, sp = ebur128(ogg)
     entry = {
-        "id": id_, "kind": kind, "bus": bus,
+        "id": id_, "kind": kind, "bus": bus, **({"locale": locale} if locale else {}),
         "files": {"ogg": str(ogg.relative_to(repo)).replace("\\", "/"),
                   "m4a": str(m4a.relative_to(repo)).replace("\\", "/")},
         "sampleRate": SR, "channels": channels,
@@ -150,6 +156,22 @@ def build_entry(id_, kind, bus, src, repo, tmpdir, loop, extra):
         entry["seamMaster"] = seam_check(sf.read(master, always_2d=True)[0])
     entry.update(extra)
     return entry
+
+
+def voice_locale(voice_dir):
+    """<build>/voice holds the Russian source takes; <build>/voice-<locale> holds translations."""
+    name = Path(voice_dir).name
+    return name.split("-", 1)[1] if "-" in name else "ru"
+
+
+def voice_entries(voice_dir, locale, repo, tmpdir):
+    """Manifest cues for every take listed in <voice_dir>/voice_meta.json (<id>.wav masters)."""
+    voice_dir = Path(voice_dir)
+    meta = json.loads((voice_dir / "voice_meta.json").read_text(encoding="utf-8"))
+    return [build_entry(id_, "voice", "voice", voice_dir / f"{id_}.wav", repo, tmpdir, False,
+                        {"tool": m["tool"], "text": m["text"], "settings": m["settings"],
+                         "license": m.get("license", LICENSE_TTS), "notes": m.get("notes", "")}, locale=locale)
+            for id_, m in meta.items()]
 
 
 def main(build, repo):
@@ -178,13 +200,9 @@ def main(build, repo):
                 entries.append(build_entry(id_, "music", "music", build / "music" / f"{id_}.wav", repo, td,
                                            m["loop"], {"tool": m["tool"], "settings": m["settings"],
                                                        "license": LICENSE_ACE, "notes": m.get("notes", "")}))
-        # Voice
-        vm_path = build / "voice" / "voice_meta.json"
-        if vm_path.exists():
-            for id_, m in json.loads(vm_path.read_text(encoding="utf-8")).items():
-                entries.append(build_entry(id_, "voice", "voice", build / "voice" / f"{id_}.wav", repo, td,
-                                           False, {"tool": m["tool"], "text": m["text"], "settings": m["settings"],
-                                                   "license": LICENSE_TTS, "notes": m.get("notes", "")}))
+        # Voice: one take per line and locale
+        for voice_dir in sorted(p for p in build.glob("voice*") if (p / "voice_meta.json").exists()):
+            entries.extend(voice_entries(voice_dir, voice_locale(voice_dir), repo, td))
         # Murmur sets
         mu_path = build / "murmur" / "murmur_meta.json"
         if mu_path.exists():
@@ -220,6 +238,7 @@ def main(build, repo):
             "AAC (m4a) decodes start-aligned (priming removed via the MP4 edit list) but can carry up to 1024 trailing padding samples (see decodedSamples). Always loop with loopEnd from this manifest; prefer OGG for loops.",
             "Seam check (seam = decoded OGG, seamMaster = pre-codec master): the sample jump N-1 -> 0 must be <= 2x the file's own 99.9th-percentile sample step, and the 5 ms RMS step across the seam <= max(file p99, 3 dB).",
             "Grandmother whispers are synthetic TTS for the vertical slice; release voices require PM approval (Q40).",
+            VOICE_NOTE,
         ],
         "totals": {"bytes": total, "megabytes": round((total["ogg"] + total["m4a"]) / 1e6, 2), "cues": len(entries)},
         "cues": entries,

@@ -150,7 +150,8 @@ function createWindow() {
     minWidth: 1280,
     minHeight: 720,
     backgroundColor: '#1d2133',
-    title: 'Крестец',
+    // Shown only until the page sets its localized document title.
+    title: app.getLocale().toLowerCase().startsWith('ru') ? 'Крестец' : 'Krestets',
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),

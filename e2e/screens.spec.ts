@@ -1,17 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { step } from './helpers.js';
-
-async function drain(page: Page) {
-  for (let quiet = 0, i = 0; i < 60 && quiet < 2; i++) {
-    if (await page.locator('dialog[open]').count()) {
-      quiet = 0;
-      await step(page);
-    } else {
-      quiet++;
-      await page.waitForTimeout(200);
-    }
-  }
-}
+import { drain, step } from './helpers.js';
 
 async function noCoach(page: Page) {
   await page.locator('[data-testid="settings"]').click();

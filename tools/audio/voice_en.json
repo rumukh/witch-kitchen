@@ -1,0 +1,39 @@
+{
+  "locale": "en",
+  "language": "en",
+  "whispers": "content/locales/en/whispers.json",
+  "engine": {
+    "name": "VoxCPM2",
+    "python": "C:/AI/VoxCPM2/.venv/Scripts/python.exe",
+    "script": "C:/AI/VoxCPM2/synth_batch.py",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "license": "Apache-2.0",
+    "params": { "cfg_value": 2.0, "inference_timesteps": 10 }
+  },
+  "reference": {
+    "note": "Voice Design take approved by the owner on 2026-11-30; every line clones this timbre.",
+    "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+    "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+    "seed": 1234,
+    "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+  },
+  "style": "whispering softly and slowly",
+  "seeds": [1234, 7, 42],
+  "extra_seeds": [99, 2024, 31337],
+  "line_params": {
+    "whisper.tutorial.tray": { "cfg_value": 1.2 }
+  },
+  "line_params_note": "At cfg 2.0 all six seeds of the tray line came out partly voiced (unvoiced share 0.27-0.47); lower guidance whispers (seed 1234: 0.89, word-perfect).",
+  "spoken": {
+    "whisper.tutorial.heat": "When the Heat runs out, go to Koopa. He'll grumble, but he'll stoke it up."
+  },
+  "aliases": { "kupa": "koopa", "cooper": "koopa", "coopa": "koopa", "12th": "twelfth" },
+  "asr": {
+    "python": "C:/AI/Whisper/.venv/Scripts/python.exe",
+    "model": "C:/AI/Whisper/models/faster-whisper-large-v3",
+    "name": "faster-whisper large-v3 (Systran, local CUDA)"
+  },
+  "accept": { "max_wer": 0.1, "min_unvoiced": 0.7 },
+  "post": { "highpass_hz": 100, "max_gap": 0.45, "floor_db": 32, "lufs": -20.0, "peak_dbfs": -3.5 }
+}

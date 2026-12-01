@@ -35,6 +35,8 @@ export interface Settings {
   streamer: boolean;
   onboarding: boolean;
   captions: boolean;
+  /** Text and voice locale; absent in profiles saved before the English localization. */
+  language?: string;
 }
 
 export function defaultProfile(): Profile {
@@ -101,12 +103,15 @@ export function createStorage(): SaveStorage {
 export class ProfileStore {
   private service: SaveService<Profile, null>;
   profile: Profile = defaultProfile();
+  /** True when a saved profile was found by `load`. */
+  existed = false;
   constructor(storage: SaveStorage) {
     this.service = new SaveService(storage, profilePolicy);
   }
   async load(): Promise<Profile> {
     const saved = await this.service.load();
     if (saved) {
+      this.existed = true;
       const d = defaultProfile();
       this.profile = { ...d, ...saved.state, settings: { ...d.settings, ...saved.state.settings, volumes: { ...d.settings.volumes, ...saved.state.settings.volumes } } };
     }

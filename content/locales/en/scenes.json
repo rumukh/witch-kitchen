@@ -1,0 +1,233 @@
+{
+  "night.start.1": { "lines": [
+    { "s": "narrator", "t": "The tavern called Krestets stands where the roads of four worlds meet. By day it sleeps. By night the border wears thin — and the guests come." },
+    { "s": "grandma", "t": "Don’t be afraid, Mira. Spirits aren’t hungry for food — they’re hungry to be heard. We don’t cook with groceries here; we cook with feelings." },
+    { "s": "mira", "t": "Granny, I don’t know how. All I can make is tea." },
+    { "s": "grandma", "t": "Well, that’s fine. Everyone starts with tea. Look, a guest is already sitting there — we’ll start with him." }
+  ] },
+  "n1.ramen": { "lines": [
+    { "s": "grandma", "t": "Watch and remember. From my jars — two Sorrows and one Joy. The Heat is mine; I’ve been saving it since evening." },
+    { "s": "grandma", "t": "Two Sorrows and a Joy — and there’s your ramen. Look: the little cloud is crying and laughing at once.", "e": "whisper.tutorial.ramen" },
+    { "s": "narrator", "t": "A little cloud rises over the bowl: now it sprinkles rain, now it shines. The Little Woodling cries and laughs at the same time, eats every last drop and leaves with a bow." },
+    { "s": "grandma", "t": "That’s Nimbus Ramen. It will be yours from next night on. For now, clear up after the guest — more will come soon." }
+  ] },
+  "n1.farewell": { "lines": [
+    { "s": "narrator", "t": "Dawn is breaking. The clock on the wall suddenly falters — and Granny Agrafena Krestovna rises from the table." },
+    { "s": "grandma", "t": "Do you hear the clock stumbling? The spring is tired, dearie. Ever so tired." },
+    { "s": "mira", "t": "Granny, don’t! I can’t do this without you. I can’t take your place." },
+    { "s": "grandma", "t": "It’s time I went into the clock, dearie. Someone has to hold the spring. I’m close by. Ticking.", "e": "whisper.tutorial.farewell" },
+    { "s": "narrator", "t": "Granny opens the clock’s little door, steps inside — and becomes the pendulum. The clock gives its first “tick”. From now on, every beat is her remaining time." }
+  ] },
+  "night.start.2": { "lines": [
+    { "s": "narrator", "t": "The second night. The clock is ticking. A warm light glows above the cuckoo’s little door: Granny is listening." },
+    { "s": "kupa", "t": "Right then, missus. The stove’s lit. When the Heat runs out, call me. I may grumble, but I’ll come." },
+    { "s": "mira", "t": "Thank you, Kupa. Tonight I’m on my own. Well… almost." }
+  ] },
+  "night.start.3": { "lines": [
+    { "s": "narrator", "t": "The third night. They say that at midnight someone who has no name comes into the tavern." },
+    { "s": "kupa", "t": "If the silent one comes, don’t be scared. He’ll sit by the clock and say nothing. You needn’t feed him. He only eats what’s empty." }
+  ] },
+  "night.start.4": { "lines": [
+    { "s": "narrator", "t": "The fourth night. The river beyond the far door has grown quieter — the guests from the water come in weary." },
+    { "s": "grandma", "t": "Dearie, a Sorrow that has stood on the shelf for two nights grows lighter. We call it Hope. Hope isn’t taken — it’s aged." }
+  ] },
+  "night.start.5": { "lines": [
+    { "s": "narrator", "t": "The fifth night. Beyond the fourth door lies the churchyard: silver candlelight and shades without faces. Now they, too, come in to warm themselves by the fire." },
+    { "s": "prosha", "t": "Little missus, the memorial folk are quiet guests. They don’t need anything hot: cold food tastes best to them. Odd, but there it is." },
+    { "s": "kupa", "t": "One more thing. If you’ve feelings to spare, condense them into Sediment. The stove likes it — and maybe not only the stove." }
+  ] },
+  "night.start.6": { "lines": [
+    { "s": "narrator", "t": "The sixth night. Proshka has been bustling about and sweeping the corners since morning — he’s expecting special guests." },
+    { "s": "prosha", "t": "The ancestors are coming tonight. Do make them welcome, little missus." }
+  ] },
+  "drought": { "lines": [
+    { "s": "narrator", "t": "The seventh night. The river has run dry. The river guests come in with empty eyes: they carry less Sorrow than usual." },
+    { "s": "tikhaya", "t": "…The water’s gone. Only stone is left. May I sit here a little while?" }
+  ] },
+  "night.start.7": { "lines": [
+    { "s": "narrator", "t": "The seventh night." }
+  ] },
+  "commis.arrives": { "lines": [
+    { "s": "commis", "t": "Good evening, madam. I’m not only here to trade. Tonight I’ve come to sit a while. And perhaps to sell… myself. Piece by piece. My “Murk” — going cheap." },
+    { "s": "mira", "t": "You’re selling your own sediment?" },
+    { "s": "commis", "t": "I’ve no more use for it. The Mirror doesn’t care what it takes." }
+  ] },
+  "night.start.8": { "lines": [
+    { "s": "narrator", "t": "The eighth night. The mirror behind the counter has fogged up from the inside." }
+  ] },
+  "night.start.9": { "lines": [
+    { "s": "narrator", "t": "The ninth night." }
+  ] },
+  "kupa.confession": { "spoiler": true, "lines": [
+    { "s": "kupa", "t": "Missus. Sit down. I’ll say it and then go and chop wood, or I’ll never say it at all." },
+    { "s": "kupa", "t": "This stove stopped eating coal long ago. It eats years. Your granny’s. Every bit of Heat is a piece of her time, burnt up in the firebox." },
+    { "s": "mira", "t": "So every time I call you for Heat…" },
+    { "s": "kupa", "t": "…I throw her minutes on the fire. Yes. She told me to herself. Said: the girl has to learn, and I can wait." },
+    { "s": "kupa", "t": "There’s a tea — Courage Tea. Fear, Fear and Hope. Brew it for me tonight, and I’ll tell you what else I know. And I’ll give you my mittens." }
+  ], "safe": [
+    { "s": "kupa", "t": "Missus, I’ve a favour to ask." },
+    { "s": "kupa", "t": "( scene hidden in streamer mode )" },
+    { "s": "kupa", "t": "( … )" },
+    { "s": "kupa", "t": "( … )" },
+    { "s": "kupa", "t": "There’s a tea — Courage Tea. Fear, Fear and Hope. Brew it for me tonight, and I’ll give you my mittens." }
+  ] },
+  "kupa.reward": { "lines": [
+    { "s": "kupa", "t": "Bitter. And frightening. And — bright. Here, take my mittens. In them, a dish stays “straight from the stove” longer. And if you’ve got mittens already, I’ll stoke the stove every morning: you’ll start each night with an extra Heat." }
+  ] },
+  "night.start.10": { "lines": [
+    { "s": "narrator", "t": "The tenth night. The third act. The feelings on the shelf tremble whenever Joy and Fear stand side by side." },
+    { "s": "grandma", "t": "If young pure Joy stands next to pure Fear, in the Betweenlight they’ll merge into Flutter. You can’t get that by talking." }
+  ] },
+  "arc.missing": { "lines": [
+    { "s": "grandma", "t": "Dearie, I’ll be honest with you. To truly help the crossroads, the kitchen has to gather Murk — five grains over all this time. Still missing: {n}. You can condense feelings. Or let it come however it comes." }
+  ] },
+  "arc.open": { "lines": [
+    { "s": "grandma", "t": "Hear that? The stove hums differently now. Enough Murk has gathered — now you can cook the Spinner’s Pie." },
+    { "s": "grandma", "t": "Hope, Amber, Anger, Fear, Nostalgia, Loneliness, Flutter — and three Sediment. Leave it in the stove until dawn. What is born — you’ll see." },
+    { "s": "grandma", "t": "They say it’s “the Spinner’s Pie of Twelve Feelings”. You know fewer than twelve. So there are more feelings in the world than you’ve seen." }
+  ] },
+
+  "guardian.born": { "spoiler": true, "lines": [
+    { "s": "narrator", "t": "At dawn the stove sighs — and out of its mouth steps someone warm, with eyes like embers. He bows to the crossroads and takes his place at the threshold." },
+    { "s": "guardian", "t": "I am the watchman of the roads. I was cooked from everything that was ever felt here. Now the border will hold itself. Almost." }
+  ], "safe": [
+    { "s": "narrator", "t": "( scene hidden in streamer mode )" }
+  ] },
+  "night.start.11": { "lines": [
+    { "s": "narrator", "t": "The eleventh night." }
+  ] },
+  "krestets.name": { "spoiler": true, "lines": [
+    { "s": "grandma", "t": "Mira. It’s time I told you. “Krestets” isn’t just what the tavern is called. It’s someone’s name." },
+    { "s": "grandma", "t": "It was the name of the spirit who guarded the crossroads. He gave his name away so that the border would open — and became empty. All these years we’ve been living inside his name." },
+    { "s": "mira", "t": "The Nameless Guest… is that him?" },
+    { "s": "grandma", "t": "It is. I knew his name, dearie. And I traded the memory of it for the strength to hold the clock. Bake him the Pie of One’s Own Memory: Nostalgia, a thread and one story. Perhaps he’ll remember." }
+  ], "safe": [
+    { "s": "grandma", "t": "Mira, the Nameless Guest is waiting for a special dish." },
+    { "s": "grandma", "t": "( scene hidden in streamer mode )" },
+    { "s": "mira", "t": "( … )" },
+    { "s": "grandma", "t": "Bake him the Pie of One’s Own Memory: Nostalgia, a thread and one story." }
+  ] },
+  "night.start.12": { "lines": [
+    { "s": "narrator", "t": "The twelfth night. The last one. The clock strikes slowly, as if it were listening." },
+    { "s": "grandma", "t": "Whatever you decide, dearie, decide with your hands, not with words. I’m close by." }
+  ] },
+  "nameless.first": { "lines": [
+    { "s": "narrator", "t": "Midnight. The door doesn’t creak — but someone is already sitting by the clock. A silence in the shape of a guest." },
+    { "s": "nameless", "t": "( )" },
+    { "s": "grandma", "t": "Hush… That’s the Nameless Guest. You needn’t feed him. Only, while he’s here, time melts faster.", "e": "whisper.tutorial.nameless" }
+  ] },
+  "nameless.arrive": { "lines": [
+    { "s": "nameless", "t": "( )" }
+  ] },
+  "nameless.fed": { "lines": [
+    { "s": "narrator", "t": "The Nameless Guest eats the Empty Shchi and leaves two coins of Empty gold on the table. The silence grows a little lighter." }
+  ] },
+  "pie.served": { "spoiler": true, "lines": [
+    { "s": "narrator", "t": "The pie smells of a home that none of you ever had, and of every home at once. The Nameless Guest takes a piece — and for the first time, he has a voice." },
+    { "s": "nameless", "t": "…Krestets. My name was Krestets." }
+  ], "safe": [
+    { "s": "narrator", "t": "( scene hidden in streamer mode )" }
+  ] },
+  "door.open": { "lines": [
+    { "s": "narrator", "t": "Four stories have come together into one road. The door to the {world} is open — and it will never close again." }
+  ] },
+  "recipe.learned": { "lines": [
+    { "s": "narrator", "t": "The experiment worked! {recipe} is a new entry in the recipe book." }
+  ] },
+  "thread.lost": { "lines": [
+    { "s": "grandma", "t": "Hush, dearie. One thread is not the whole ball of yarn.", "e": "whisper.thread.lost" }
+  ] },
+  "thread.last": { "lines": [
+    { "s": "grandma", "t": "Just one thread is left. Keep it safe until the twelfth night — it’s for the pie.", "e": "whisper.thread.last" }
+  ] },
+
+  "ending.wound": { "spoiler": true, "lines": [
+    { "s": "narrator", "t": "Mira puts the key into the clock and winds it all the way. The spring draws taut — and the ticking becomes steady, calm, eternal." },
+    { "s": "grandma", "t": "Thank you, dearie. It’s warm in here. I’ll be the heart of this house, and you’ll be its mistress." },
+    { "s": "mira", "t": "I’ll come to you every night. And I’ll tell you who came by." },
+    { "s": "narrator", "t": "The tavern called Krestets carries on. Granny is the pendulum. Mira is the keeper. The clock goes on ticking." }
+  ], "safe": [ { "s": "narrator", "t": "( ending hidden in streamer mode )" } ] },
+  "ending.remember": { "spoiler": true, "lines": [
+    { "s": "narrator", "t": "The Nameless Guest speaks his name — and the silence in the tavern suddenly becomes just silence, not emptiness." },
+    { "s": "nameless", "t": "Krestets. I am Krestets. I remember the crossroads. I remember giving my name away. Now I’ll take it back — and carry it myself." },
+    { "s": "narrator", "t": "The clock stops. Its little door opens — and Granny Agrafena steps out of the clock, squinting at the light." },
+    { "s": "grandma", "t": "Remember?.. There now. And I thought I’d never live to see it. Let’s go and have some tea, dearie. Smoky tea." }
+  ], "safe": [ { "s": "narrator", "t": "( ending hidden in streamer mode )" } ] },
+  "ending.new_spring": { "spoiler": true, "lines": [
+    { "s": "narrator", "t": "Krestets remembers his name — and stands beside the Guardian born in the stove. The two of them hold the crossroads, and it no longer needs a spring." },
+    { "s": "grandma", "t": "Well, would you look at that. A new spring — a living one. I’m free, dearie. And so are you." },
+    { "s": "mira", "t": "I’m not your replacement, Granny. I’m the next one." },
+    { "s": "narrator", "t": "Dawn. At one long table, everyone who came during these twelve nights is feasting: forest folk, river folk, city folk and the shades from the churchyard. For the first time, the shades are smiling." }
+  ], "safe": [ { "s": "narrator", "t": "( ending hidden in streamer mode )" } ] },
+  "ending.letter": { "spoiler": true, "lines": [
+    { "s": "narrator", "t": "The dawn of the twelfth night. The clock gives its last “tick” — and stops. The cuckoo’s little door creaks open, and a folded sheet of paper drops onto the table." },
+    { "s": "grandma", "t": "“Mira. Don’t blame yourself. You fed them, listened to them and kept them warm — that is our whole craft. It was the spring that grew tired, not you. The tavern is yours. I love you. Your Granny.”" },
+    { "s": "narrator", "t": "The cuckoo peeks out of its door one last time and calls not “cuck-oo” but “Mi-ra”. The tavern stands. Guests will keep coming. The story is a different one now, but it isn’t over." }
+  ], "safe": [ { "s": "narrator", "t": "( ending hidden in streamer mode )" } ] },
+
+  "vow.v1.title": { "lines": [ { "s": "dubodyor", "t": "“A Clear Spring”" } ] },
+  "vow.v1.offer": { "lines": [ { "s": "dubodyor", "t": "The spring in my forest is still clear. Twice tonight, serve a guest a dish without a speck of murk — listen kindly, cook kindly. Manage that, and I’ll give you a little key." } ] },
+  "vow.v1.decline": { "lines": [ { "s": "dubodyor", "t": "If it’s not the time, it’s not the time. The forest will wait; it knows how." } ] },
+  "vow.v1.success": { "lines": [ { "s": "dubodyor", "t": "Clear. Like spring water at dawn. Here — a winding key, carved from oak bark." } ] },
+  "vow.v1.fail": { "lines": [ { "s": "dubodyor", "t": "The water’s gone murky… Never mind, the spring will still be there tomorrow. I’ll come again." } ] },
+  "vow.v1.repeatFail": { "lines": [ { "s": "dubodyor", "t": "It didn’t work out — so be it. The forest is in no hurry, and you needn’t be either." } ] },
+
+  "vow.v2.title": { "lines": [ { "s": "prosha", "t": "“Don’t Keep Them on the Doorstep”" } ] },
+  "vow.v2.offer": { "lines": [ { "s": "prosha", "t": "Little missus, you never keep guests on the doorstep — it’s bad luck! Tonight, don’t keep anyone waiting at the door longer than two beats of the clock, and I’ll repay you, never fear." } ] },
+  "vow.v2.decline": { "lines": [ { "s": "prosha", "t": "Well, as you like… Then I’ll keep an eye on the doorstep myself. Quietly." } ] },
+  "vow.v2.success": { "lines": [ { "s": "prosha", "t": "Now that’s our way, the domovoi way! Nobody was left out in the cold. Here’s a little key — I kept it safe under the stove." } ] },
+  "vow.v2.fail": { "lines": [ { "s": "prosha", "t": "Oh dear, a guest was kept waiting at the door too long… Never mind, we’ll try once more tomorrow. I’ll help you." } ] },
+  "vow.v2.repeatFail": { "lines": [ { "s": "prosha", "t": "Oh well. Every evening the doorstep is a new one." } ] },
+
+  "vow.v3.title": { "lines": [ { "s": "tikhaya", "t": "“A Word Gone Cold”" } ] },
+  "vow.v3.offer": { "lines": [ { "s": "tikhaya", "t": "I’ve come to say goodbye to the river. Nothing hot, please… Serve me something with Sorrow in it once it has gone quite cold. Like water under autumn ice." } ] },
+  "vow.v3.decline": { "lines": [ { "s": "tikhaya", "t": "All right. I’ll just sit here. The river is silent too." } ] },
+  "vow.v3.success": { "lines": [ { "s": "tikhaya", "t": "It cooled — and became honest. Thank you. Take this little key; the water smoothed it." } ] },
+  "vow.v3.fail": { "lines": [ { "s": "tikhaya", "t": "The dish didn’t wait for the cold… I’ll come tomorrow. The river isn’t quite gone yet." } ] },
+  "vow.v3.repeatFail": { "lines": [ { "s": "tikhaya", "t": "Don’t be sad. You can say goodbye without words, too." } ] },
+
+  "vow.v4.title": { "lines": [ { "s": "dubodyor", "t": "“Tree Rings”" } ] },
+  "vow.v4.offer": { "lines": [ { "s": "dubodyor", "t": "They’re cutting down my forest. Put a Sorrow on the far shelf and leave it be for two nights — let it settle into Hope. And on the seventh night, cook me Thunder Perepechi: I want thunder that isn’t angry." } ] },
+  "vow.v4.decline": { "lines": [ { "s": "dubodyor", "t": "It’s not your time to count rings. Go on, see to your house." } ] },
+  "vow.v4.reminder": { "lines": [ { "s": "dubodyor", "t": "Is the Sorrow standing on the shelf? Don’t touch it. A ring grows slowly." } ] },
+  "vow.v4.success": { "lines": [ { "s": "dubodyor", "t": "It rumbles — but it isn’t frightening. That’s how a forest rumbles when it grows again. Take this key." } ] },
+  "vow.v4.fail": { "lines": [ { "s": "dubodyor", "t": "It didn’t ripen… Well, the forest has lost worse. Only, one of your threads has worn thin — take care of the rest." } ] },
+
+  "vow.v5.title": { "lines": [ { "s": "prosha", "t": "“Shchi for the Ancestors”" } ] },
+  "vow.v5.offer": { "lines": [ { "s": "prosha", "t": "Tonight the ones who lived in this house before us are coming. The ancestors, little missus. They don’t need it hot — they want it quiet and cooled. See them all off well fed, and maybe they won’t turn me out of the house either." } ] },
+  "vow.v5.decline": { "lines": [ { "s": "prosha", "t": "Well… I’ll sit by the stove myself and have a talk with them. Like family." } ] },
+  "vow.v5.success": { "lines": [ { "s": "prosha", "t": "They left content, every last one of them! Hear that — the floorboards aren’t creaking? That’s them bowing. Here’s a key." } ] },
+  "vow.v5.fail": { "lines": [ { "s": "prosha", "t": "One of them left hungry… Don’t fret, little missus, it’s not the first time for them. But do take care of your thread." } ] },
+
+  "vow.v6.title": { "lines": [ { "s": "tikhaya", "t": "“The River’s Name”" } ] },
+  "vow.v6.announce": { "lines": [ { "s": "tikhaya", "t": "Tomorrow I’ll come with no water left at all. Cook me the Kissel of Forgotten Names — Nostalgia with Hope. Perhaps the river will remember what it was called." } ] },
+  "vow.v6.offer": { "lines": [ { "s": "tikhaya", "t": "The river has run dry. All that’s left is stone, and my name for it… Will you cook the Kissel before tomorrow’s dawn?" } ] },
+  "vow.v6.decline": { "lines": [ { "s": "tikhaya", "t": "Then I’ll name it myself. Quietly. You won’t hear it." } ] },
+  "vow.v6.success": { "lines": [ { "s": "tikhaya", "t": "…Do you hear? It answered. Faintly, like a brook under the snow. Take this — the key is wet; don’t wipe it." } ] },
+  "vow.v6.fail": { "lines": [ { "s": "tikhaya", "t": "It didn’t remember… But I do. Never mind. Take care of your thread — it’s hard without names." } ] },
+
+  "vow.v7.title": { "lines": [ { "s": "prosha", "t": "“A Home for a Stranger”" } ] },
+  "vow.v7.offer": { "lines": [ { "s": "prosha", "t": "See how the Mirror fellow sells himself piece by piece? He has no home — that’s why he sells. Feed him something with Nostalgia, and serve it piping hot. Let him remember where he comes from." } ] },
+  "vow.v7.decline": { "lines": [ { "s": "prosha", "t": "You’re right, little missus, a stranger is a stranger… Still, it’s a pity." } ] },
+  "vow.v7.success": { "lines": [ { "s": "prosha", "t": "Look at that — he’s crying, and he isn’t haggling! He’s remembered his own porch. Here’s a little key for you, a good homely one." } ] },
+  "vow.v7.fail": { "lines": [ { "s": "prosha", "t": "The dish went cold, and so did he… Well, never mind — a home will wait, even for years. Take care of your thread." } ] },
+
+  "vow.v8.title": { "spoiler": true, "lines": [ { "s": "dubodyor", "t": "“Ash and Seed”" } ], "safe": [ { "s": "dubodyor", "t": "( vow hidden in streamer mode )" } ] },
+  "vow.v8.offer": { "spoiler": true, "lines": [ { "s": "dubodyor", "t": "I heard what the stoker said. So your fire is your granny’s years. Tonight, throw nothing living into the stove: no feelings, not even Anger. Only firewood, Kupa and Sediment. Things grow from ash too." } ], "safe": [ { "s": "dubodyor", "t": "Tonight, throw nothing living into the stove: no feelings, not even Anger. Only firewood, Kupa and Sediment." } ] },
+  "vow.v8.decline": { "spoiler": true, "lines": [ { "s": "dubodyor", "t": "It’s hard, I understand. Fire is greedy. Go your own way." } ], "safe": [ { "s": "dubodyor", "t": "( … )" } ] },
+  "vow.v8.success": { "spoiler": true, "lines": [ { "s": "dubodyor", "t": "Nothing living was burned. There’s a sprout on the ashes already, see? My last key — hold on to it tight." } ], "safe": [ { "s": "dubodyor", "t": "Take this key." } ] },
+  "vow.v8.fail": { "spoiler": true, "lines": [ { "s": "dubodyor", "t": "Something living burned… Well, it burned. The forest burned once, and still it grew back. Only your thread has grown thinner." } ], "safe": [ { "s": "dubodyor", "t": "It didn’t work out. Your thread has grown thinner." } ] },
+
+  "vow.v9.title": { "lines": [ { "s": "tikhaya", "t": "“A Flutter on the Water”" } ] },
+  "vow.v9.announce": { "lines": [ { "s": "tikhaya", "t": "If you put young Joy beside Fear, they’ll tremble together. Like water when its current comes back. Will you show me that?" } ] },
+  "vow.v9.offer": { "lines": [ { "s": "tikhaya", "t": "I dreamt that the river was trembling. Cook me a Tram Ticket Boltushka — with Flutter. Tomorrow. I’ll be waiting by the water." } ] },
+  "vow.v9.decline": { "lines": [ { "s": "tikhaya", "t": "That’s all right. Perhaps the dream wasn’t about you." } ] },
+  "vow.v9.success": { "lines": [ { "s": "tikhaya", "t": "It’s trembling… It’s flowing! Mira, it’s flowing. This key is the last one from me. Warm, like a stone in the sun." } ] },
+  "vow.v9.fail": { "lines": [ { "s": "tikhaya", "t": "It didn’t tremble… Never mind. The river will wait for spring. But take care of your thread." } ] },
+
+  "vow.v10.title": { "lines": [ { "s": "prosha", "t": "“Mistress of the House”" } ] },
+  "vow.v10.offer": { "lines": [ { "s": "prosha", "t": "They’re turning us out, little missus. It’s my last night here. Run the house yourself — without your granny’s cuckoo, with your own wits. And I’ll see who I’m leaving the house to." } ] },
+  "vow.v10.decline": { "lines": [ { "s": "prosha", "t": "It’s scary — I understand. Your granny was scared at first too. Well, take care." } ] },
+  "vow.v10.success": { "lines": [ { "s": "prosha", "t": "So the house has its mistress now. Not a stand-in — the mistress. Take the key to the stove damper; it’s yours by right now." } ] },
+  "vow.v10.fail": { "lines": [ { "s": "prosha", "t": "No matter, no matter… The home isn’t in the cuckoo, it’s in you. Only take care of your thread, little missus." } ] }
+}

@@ -382,7 +382,8 @@ a global setting disables cards; Help reopens them. Cards never spend ticks or h
 
 ## 15. Streamer mode (Q42, Д17)
 
-Hides: the name «Крестец» as the spirit's name (replaced by «хозяин перекрёстка»), Kupa's
+Hides: the name «Крестец» as the spirit's name (replaced by «хозяин перекрёстка»; in English
+“Krestets” → “the Master of the Crossroads”; catalog keys `streamer.namePattern`/`streamer.nameReplacement`), Kupa's
 confession scene text (night 9), vow 8 texts, ending names and conditions, spoiler
 achievements. Prices and warnings stay with neutral text.
 
@@ -395,4 +396,5 @@ achievements. Prices and warnings stay with neutral text.
 charge; История, половинка истории — story, half story; Дверь мира — world door; Завет — vow;
 Свеча — patience candle; Слушать, Слушать до дна, Варить, Опыт, Подать, Убрать место,
 К Купе, Сгустить, Сжечь, Отдать печи, Отказать, Подождать, Завершить ночь, Перевести
-ходики. Forbidden in the UI: «ресурс», «юнит», «инвентарь».
+ходики. Forbidden in the UI: «ресурс», «юнит», «инвентарь». English player-facing terms:
+`docs/LOCALIZATION.md`.

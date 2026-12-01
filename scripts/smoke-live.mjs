@@ -62,7 +62,7 @@ console.log(`url ${url}`);
 console.log(`after 3 actions: ${tick}; after reload: ${tick2}`);
 console.log(`loaded types: ${[...loaded].sort().join(',')}; service workers: ${sw}; IndexedDB: ${dbs.join(',')}`);
 console.log(`errors: ${errors.length ? errors.join('; ') : 'none'}; failed requests: ${failed.length ? failed.join('; ') : 'none'}`);
-const ok = tick === tick2 && /Тик 3/.test(tick ?? '') && !errors.length && !failed.length && sw === 0 && loaded.has('webp') && loaded.has('ogg');
+const ok = tick === tick2 && /(Тик|Tick) 3\b/.test(tick ?? '') && !errors.length && !failed.length && sw === 0 && loaded.has('webp') && loaded.has('ogg');
 console.log(ok ? 'LIVE SMOKE: PASS' : 'LIVE SMOKE: FAIL');
 await browser.close();
 process.exit(ok ? 0 : 1);

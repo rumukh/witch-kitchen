@@ -6,9 +6,9 @@ import type { Action, Content, GameState, Mode } from '../model/index.js';
 import { createStorage, ProfileStore, readSlot, resetSlot, exportSlot, parseImport, writeImported, SLOT_IDS, type SlotId, type SlotInfo } from '../platform/saves.js';
 import { SlotSession, GAME_VERSION } from '../platform/session.js';
 import { downloadText, nativeBridge, pickTextFile } from '../platform/native.js';
-import { I18n, loadCatalogs, loadContent } from './i18n.js';
+import { BOOT_TEXT, I18n, LOCALES, LOCALE_NAMES, isLocale, loadCatalogs, loadContent, resolveLocale, type Locale } from './i18n.js';
 import { h, button, announce } from './dom.js';
-import { chooseModal, confirmModal, infoModal, modalOpen, showModal } from './modal.js';
+import { chooseModal, closeAllModals, confirmModal, infoModal, modalOpen, showModal } from './modal.js';
 import { renderTavern, type UiState } from './tavern.js';
 import { renderDay } from './day.js';
 import { renderEnding } from './ending.js';
@@ -35,6 +35,14 @@ export interface Ctx {
   app: App;
 }
 
+function langParam(): string | null {
+  return new URLSearchParams(location.search).get('lang');
+}
+
+function browserLanguages(): readonly string[] {
+  return navigator.languages?.length ? navigator.languages : [navigator.language];
+}
+
 export class App {
   root = document.getElementById('app')!;
   live = h('div', { class: 'sr-live', 'aria-live': 'polite', role: 'status' });
@@ -52,14 +60,22 @@ export class App {
   private paused = false;
   private scenePlaying = false;
   private saveFailure: { close(): void } | null = null;
+  /** Best guess before the profile is read: `?lang=`, else the browser languages. */
+  readonly bootLocale: Locale = resolveLocale({ param: langParam(), saved: undefined, hasProfile: false, languages: browserLanguages() }).locale;
+
+  get locale(): Locale {
+    return this.i18n?.locale ?? this.bootLocale;
+  }
 
   async boot(): Promise<void> {
-    this.root.replaceChildren(h('p', { class: 'loading' }, 'Крестец…'));
+    this.root.replaceChildren(h('p', { class: 'loading' }, BOOT_TEXT[this.bootLocale].loading));
     this.pack = await loadContent();
-    this.i18n = new I18n(await loadCatalogs());
     this.storage = createStorage();
     this.profile = new ProfileStore(this.storage);
     await this.profile.load();
+    const { locale, persist } = resolveLocale({ param: langParam(), saved: this.profile.profile.settings.language, hasProfile: this.profile.existed, languages: browserLanguages() });
+    this.i18n = new I18n(await loadCatalogs(locale), locale);
+    if (persist) await this.profile.update((p) => (p.settings.language = locale)).catch(() => undefined);
     this.art = new ArtLibrary();
     await this.art.load();
     this.audio = new AudioDirector(this);
@@ -79,7 +95,7 @@ export class App {
     const s = this.profile.profile.settings;
     this.i18n.streamer = s.streamer;
     applyPresentationPreferences(document.documentElement, {
-      locale: 'ru',
+      locale: this.i18n.locale,
       textScale: s.textScale / 100,
       reducedMotion: s.reducedMotion,
       comfort: false,
@@ -90,7 +106,20 @@ export class App {
     document.documentElement.dataset.colorBlind = String(s.colorBlind);
     document.documentElement.dataset.textLarge = String(s.textScale >= 125);
     document.documentElement.dataset.reducedMotion = String(s.reducedMotion);
+    document.title = this.t('game.documentTitle');
     this.audio?.applyVolumes();
+  }
+
+  /** Switches texts and voice in place; the current screen is rebuilt and open dialogs close. */
+  async setLocale(locale: Locale): Promise<void> {
+    if (locale === this.i18n.locale) return;
+    this.i18n = new I18n(await loadCatalogs(locale), locale);
+    await this.profile.update((p) => (p.settings.language = locale)).catch(() => undefined);
+    this.applySettings();
+    this.audio.setLocale();
+    closeAllModals();
+    if (this.session) this.rerender();
+    else await this.showTitle();
   }
 
   say(text: string): void {
@@ -130,6 +159,7 @@ export class App {
           button(t('title.settings'), () => this.openSettings(), { 'data-testid': 'settings' }),
           button(t('title.codex'), () => this.openCodex(), { 'data-testid': 'codex' }),
           button(t('title.credits'), () => void infoModal(t('title.credits'), t('credits.text', { version: GAME_VERSION }), t('common.close'))),
+          this.languageButton(),
         ),
       ),
     );
@@ -140,6 +170,16 @@ export class App {
       await infoModal(t('title.slot', { n: '' }).trim(), t('title.webNotice'), t('title.webNoticeOk'));
       await this.profile.update((p) => (p.webNoticeSeen = true));
     }
+  }
+
+  /** Names the other languages in their own words, so a player who can't read the current one still finds it. */
+  private languageButton(): HTMLButtonElement {
+    const others = LOCALES.filter((l) => l !== this.i18n.locale);
+    const label = others.map((l) => LOCALE_NAMES[l]).join(' · ');
+    return button(label, async () => {
+      const pick = others.length === 1 ? others[0]! : await chooseModal(this.t('settings.language'), null, others.map((l) => ({ label: LOCALE_NAMES[l], value: l })), this.t('common.cancel'));
+      if (pick) await this.setLocale(pick);
+    }, { 'data-testid': 'language', title: this.t('settings.language'), lang: others.length === 1 ? others[0]! : null });
   }
 
   private slotCard(info: SlotInfo): HTMLElement {
@@ -216,7 +256,7 @@ export class App {
     let env;
     try {
       env = parseImport(text);
-      if (env.contentRevision !== this.pack.revision) throw new Error('другая версия игры');
+      if (env.contentRevision !== this.pack.revision) throw new Error(t('title.importOtherVersion'));
       const probe = new SlotSession(this.storage, 'slot-1', this.pack);
       await probe.restoreEnvelope(env, false).finally(() => void probe.dispose());
     } catch (e) {
@@ -259,8 +299,14 @@ export class App {
       s.textScale = Number(size.value);
       save();
     });
+    const language = h('select', { 'data-testid': 'set-language' }) as HTMLSelectElement;
+    for (const l of LOCALES) language.append(h('option', { value: l, lang: l, selected: l === this.i18n.locale }, LOCALE_NAMES[l]));
+    language.addEventListener('change', () => {
+      if (isLocale(language.value)) void this.setLocale(language.value).then(() => this.openSettings());
+    });
     const report = button(t('settings.report'), () => void this.exportReport(), { 'data-testid': 'export-report' });
     const body = [
+      h('label', { class: 'setting' }, h('span', {}, t('settings.language')), language),
       slider('music'), slider('ambience'), slider('effects'), slider('voice'), slider('ui'),
       h('label', { class: 'setting' }, h('span', {}, t('settings.textSize')), size),
       check('colorBlind', t('settings.colorBlind')),

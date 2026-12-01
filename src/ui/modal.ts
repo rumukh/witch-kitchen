@@ -3,8 +3,14 @@ import { openDialog, rememberFocus } from '@aegis/browser/ui';
 import { h, button } from './dom.js';
 
 let stack = 0;
+const open: (() => void)[] = [];
 export function modalOpen(): boolean {
   return stack > 0;
+}
+
+/** Closes every open dialog, topmost first (e.g. before re-rendering in another language). */
+export function closeAllModals(): void {
+  while (open.length) open[open.length - 1]!();
 }
 
 export interface ModalHandle {
@@ -29,6 +35,8 @@ export function showModal(
     if (closed) return;
     closed = true;
     stack--;
+    const at = open.indexOf(close);
+    if (at >= 0) open.splice(at, 1);
     undo?.();
     dialog.close();
     dialog.remove();
@@ -39,6 +47,7 @@ export function showModal(
     e.preventDefault();
     if (options.dismissible !== false) close();
   });
+  open.push(close);
   undo = openDialog(dialog, options.initial?.() ?? (content.querySelector('button, [tabindex]') as HTMLElement | null) ?? undefined);
   return { dialog, close };
 }

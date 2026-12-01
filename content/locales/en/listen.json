@@ -1,0 +1,37 @@
+{
+  "topics": {
+    "joy": ["When were you last truly merry?", "Tell me, what made you happy as a child?", "What makes you laugh even when you’re sad?"],
+    "sadness": ["What have you lost and are still looking for?", "Who do you miss when it rains?", "What lies heavy on your heart?"],
+    "anger": ["What makes you truly angry?", "Who hurt you so badly that it still burns?", "What would make you bang your fist on the table?"],
+    "fear": ["What are you afraid of when the lights go out?", "What would be the most frightening thing to lose?", "What do you dream of on bad nights?"],
+    "nostalgia": ["Which home do you remember most often?", "What smell takes you back to the past?", "What used to be and is gone for good?"],
+    "loneliness": ["Who do you talk to when there’s nobody around?", "Who used to wait for you — and stopped waiting?", "How long have you been alone?"]
+  },
+  "guest": {
+    "forest": ["“The forest rustles differently now,” says the guest, and leaves rustle in their hair.", "The guest gazes into the fire for a long time, then begins the tale — slowly, the way a tree grows.", "“There was a ravine where we lived…” — and the guest’s voice smells of moss."],
+    "river": ["The guest speaks softly, and in the pauses you can hear water dripping.", "“Water remembers everything,” the guest begins, turning wet pebbles over in their hands.", "The guest’s voice is clear one moment and cloudy the next, like a river after rain."],
+    "city": ["The guest takes off their hat, and confetti and street dust shower from its brim.", "“Where I come from, folk don’t talk like this, but I’ll tell you,” the guest smiles.", "The guest talks fast, as if afraid of missing the last tram."],
+    "memorial": ["The shade is silent for a long time, and then its whisper turns into words.", "The candle in the shade’s hands doesn’t flicker — it is listening with you.", "“No one has asked me in such a long time,” the shade rustles."],
+    "dubodyor": ["Dubodyor grumbles, but he answers — briefly, the way trees do."],
+    "tikhaya": ["Tikhaya speaks so quietly that only the pauses can be heard… and in the pauses, water."],
+    "commis": ["The Salesman smirks: “I usually charge for an honest answer. Tonight, it’s free.”"],
+    "tutorialA": ["The Little Woodling sniffles and whispers about his clearing."],
+    "tutorialB": ["The River Girl swings her bare feet and tells you about her pebbles."]
+  },
+  "warm": [
+    "I’m listening. Take your time — we have all night.",
+    "How hard that must have been for you… Tell me more.",
+    "Thank you for trusting me with this.",
+    "I’m right here. We can sit quietly, too — I’ll wait.",
+    "That matters a great deal. I’ll remember it.",
+    "May I pour you some tea while you tell me?"
+  ],
+  "hasty": [
+    "Yes, yes, I see. What next?",
+    "Well, it happens. Everyone has that.",
+    "Can you make it short? Other guests are waiting.",
+    "Oh, don’t take it to heart.",
+    "Uh-huh. Anything else?",
+    "So what’s the big deal?"
+  ]
+}

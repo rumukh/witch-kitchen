@@ -1,6 +1,6 @@
 {
  "schema": "krestets-audio-manifest/1",
- "generated": "2026-10-08",
+ "generated": "2026-12-01",
  "sampleRate": 48000,
  "formats": {
   "primary": "ogg (Vorbis)",
@@ -24,15 +24,16 @@
   "All measurements (LUFS, peaks, decoded sample counts, seam checks) are taken from the encoded OGG files with ffmpeg ebur128.",
   "AAC (m4a) decodes start-aligned (priming removed via the MP4 edit list) but can carry up to 1024 trailing padding samples (see decodedSamples). Always loop with loopEnd from this manifest; prefer OGG for loops.",
   "Seam check (seam = decoded OGG, seamMaster = pre-codec master): the sample jump N-1 -> 0 must be <= 2x the file's own 99.9th-percentile sample step, and the 5 ms RMS step across the seam <= max(file p99, 3 dB).",
-  "Grandmother whispers are synthetic TTS for the vertical slice; release voices require PM approval (Q40)."
+  "Grandmother whispers are synthetic TTS for the vertical slice; release voices require PM approval (Q40).",
+  "Voice cues carry a locale: each whisper line ID has one take per text locale in assets/audio/voice/<locale>/<id>.ogg|m4a; the game plays the takes of the current language."
  ],
  "totals": {
   "bytes": {
-   "ogg": 19745834,
-   "m4a": 20212624
+   "ogg": 21428398,
+   "m4a": 21680172
   },
-  "megabytes": 39.96,
-  "cues": 93
+  "megabytes": 43.11,
+  "cues": 119
  },
  "cues": [
   {
@@ -2228,9 +2229,10 @@
    "id": "whisper.tutorial.ramen",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.ramen.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.ramen.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2248,7 +2250,7 @@
     "ogg": 103019,
     "m4a": 110609
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Две Грусти да Радость — вот тебе и рамен. Гляди: тучка и плачет, и смеётся.",
    "settings": {
@@ -2279,9 +2281,10 @@
    "id": "whisper.tutorial.listen",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.listen.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.listen.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2299,7 +2302,7 @@
     "ogg": 60589,
     "m4a": 60109
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Слушай гостя, внученька. О чём говорить — выбирай сама, а тоном держи чистоту.",
    "settings": {
@@ -2330,9 +2333,10 @@
    "id": "whisper.tutorial.cook",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.cook.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.cook.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2350,7 +2354,7 @@
     "ogg": 63873,
     "m4a": 63103
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Положи склянку в печь — дальше она сварит сама. А ты пока делом займись.",
    "settings": {
@@ -2381,9 +2385,10 @@
    "id": "whisper.tutorial.serve",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.serve.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.serve.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2401,7 +2406,7 @@
     "ogg": 54136,
     "m4a": 53456
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Готово — неси, пока с пылу с жару. Из печи подать — ни минутки не стоит.",
    "settings": {
@@ -2432,9 +2437,10 @@
    "id": "whisper.tutorial.clean",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.clean.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.clean.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2452,7 +2458,7 @@
     "ogg": 56524,
     "m4a": 56874
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Гость ушёл — прибери место. За грязный стол никого не усадишь.",
    "settings": {
@@ -2483,9 +2489,10 @@
    "id": "whisper.tutorial.core",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.core.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.core.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2503,7 +2510,7 @@
     "ogg": 61360,
     "m4a": 61730
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Последнюю склянку не трогай. Это ядро — без него гость опустеет.",
    "settings": {
@@ -2534,9 +2541,10 @@
    "id": "whisper.tutorial.heat",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.heat.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.heat.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2554,7 +2562,7 @@
     "ogg": 62166,
     "m4a": 64767
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Жар кончится — сходи к Купе. Поворчит, да подкинет.",
    "settings": {
@@ -2585,9 +2593,10 @@
    "id": "whisper.tutorial.shelf",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.shelf.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.shelf.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2605,7 +2614,7 @@
     "ogg": 66517,
     "m4a": 68561
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Полка — не чулан. Что у печи стоит — догорит, что вдали — дозреет.",
    "settings": {
@@ -2636,9 +2645,10 @@
    "id": "whisper.tutorial.door",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.door.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.door.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2656,7 +2666,7 @@
     "ogg": 44229,
     "m4a": 43358
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Мест нет — гость у двери подождёт. Только недолго.",
    "settings": {
@@ -2687,9 +2697,10 @@
    "id": "whisper.tutorial.tray",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.tray.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.tray.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2707,7 +2718,7 @@
     "ogg": 68693,
     "m4a": 70161
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Поднос занят. Сперва найди склянке место, потом слушай дальше.",
    "settings": {
@@ -2738,9 +2749,10 @@
    "id": "whisper.tutorial.farewell",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.farewell.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.farewell.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2758,7 +2770,7 @@
     "ogg": 65783,
     "m4a": 66277
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Мне пора в ходики, внученька. Пружину кто-то держать должен. Я рядом. Тикаю.",
    "settings": {
@@ -2789,9 +2801,10 @@
    "id": "whisper.tutorial.chimes",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.chimes.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.chimes.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2809,7 +2822,7 @@
     "ogg": 70940,
     "m4a": 72023
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Слышишь звон? Ветер сменился. Часы теперь сами скажут, который час ночи.",
    "settings": {
@@ -2840,9 +2853,10 @@
    "id": "whisper.tutorial.sediment",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.sediment.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.sediment.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2860,7 +2874,7 @@
     "ogg": 56258,
     "m4a": 56357
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Осадок — не беда. Сожги в печи — будет Жар. А можно и приберечь.",
    "settings": {
@@ -2891,9 +2905,10 @@
    "id": "whisper.tutorial.hope",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.hope.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.hope.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2911,7 +2926,7 @@
     "ogg": 65432,
     "m4a": 66074
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Грусть отстоялась — стала Надеждой. Её не берут, её выдерживают.",
    "settings": {
@@ -2942,9 +2957,10 @@
    "id": "whisper.tutorial.amber",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.amber.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.amber.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -2962,7 +2978,7 @@
     "ogg": 62830,
     "m4a": 63522
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Радость застыла янтарём. Теперь не испортится — да не во всякое блюдо годится.",
    "settings": {
@@ -2993,9 +3009,10 @@
    "id": "whisper.tutorial.nameless",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.tutorial.ogg",
-    "m4a": "assets/audio/voice/whisper.tutorial.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.tutorial.nameless.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.tutorial.nameless.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -3013,7 +3030,7 @@
     "ogg": 71432,
     "m4a": 71817
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Тише… Это Гость без имени. Кормить его не обязательно. Только при нём время тает быстрее.",
    "settings": {
@@ -3044,9 +3061,10 @@
    "id": "whisper.cuckoo.recipe",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.cuckoo.ogg",
-    "m4a": "assets/audio/voice/whisper.cuckoo.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.cuckoo.recipe.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.cuckoo.recipe.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -3064,7 +3082,7 @@
     "ogg": 60314,
     "m4a": 61844
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Ку-ку… Есть на полке, из чего сварить заказ. Погляди-ка.",
    "settings": {
@@ -3095,9 +3113,10 @@
    "id": "whisper.cuckoo.serve",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.cuckoo.ogg",
-    "m4a": "assets/audio/voice/whisper.cuckoo.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.cuckoo.serve.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.cuckoo.serve.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -3115,7 +3134,7 @@
     "ogg": 44738,
     "m4a": 46448
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Ку-ку… Блюдо готово. Неси, пока горячее.",
    "settings": {
@@ -3146,9 +3165,10 @@
    "id": "whisper.cuckoo.listen",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.cuckoo.ogg",
-    "m4a": "assets/audio/voice/whisper.cuckoo.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.cuckoo.listen.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.cuckoo.listen.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -3166,7 +3186,7 @@
     "ogg": 44334,
     "m4a": 44833
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Ку-ку… Поговори с гостем — у него есть то, что тебе нужно.",
    "settings": {
@@ -3197,9 +3217,10 @@
    "id": "whisper.cuckoo.wait",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.cuckoo.ogg",
-    "m4a": "assets/audio/voice/whisper.cuckoo.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.cuckoo.wait.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.cuckoo.wait.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -3217,7 +3238,7 @@
     "ogg": 57867,
     "m4a": 59111
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Ку-ку… Сейчас лучше подождать. Пусть печь доварит.",
    "settings": {
@@ -3248,9 +3269,10 @@
    "id": "whisper.cuckoo.risk",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.cuckoo.ogg",
-    "m4a": "assets/audio/voice/whisper.cuckoo.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.cuckoo.risk.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.cuckoo.risk.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -3268,7 +3290,7 @@
     "ogg": 49083,
     "m4a": 50474
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Ку-ку… Беда близко, внученька. Глянь, что я подсветила.",
    "settings": {
@@ -3299,9 +3321,10 @@
    "id": "whisper.cuckoo.none",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.cuckoo.ogg",
-    "m4a": "assets/audio/voice/whisper.cuckoo.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.cuckoo.none.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.cuckoo.none.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -3319,7 +3342,7 @@
     "ogg": 46853,
     "m4a": 46313
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Ку-ку… Ты и сама всё видишь. Делай, как сердце велит.",
    "settings": {
@@ -3350,9 +3373,10 @@
    "id": "whisper.thread.lost",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.thread.ogg",
-    "m4a": "assets/audio/voice/whisper.thread.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.thread.lost.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.thread.lost.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -3370,7 +3394,7 @@
     "ogg": 50795,
     "m4a": 50918
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Тише, внученька. Одна ниточка — ещё не весь клубок.",
    "settings": {
@@ -3401,9 +3425,10 @@
    "id": "whisper.thread.last",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.thread.ogg",
-    "m4a": "assets/audio/voice/whisper.thread.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.thread.last.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.thread.last.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -3421,7 +3446,7 @@
     "ogg": 71096,
     "m4a": 71224
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Последняя ниточка осталась. Береги её до двенадцатой ночи — она для пирога.",
    "settings": {
@@ -3452,9 +3477,10 @@
    "id": "whisper.keys.last",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.keys.ogg",
-    "m4a": "assets/audio/voice/whisper.keys.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.keys.last.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.keys.last.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -3472,7 +3498,7 @@
     "ogg": 56614,
     "m4a": 55134
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Последний ключик тратишь, внученька. Им бы в двенадцатую ночь часы завести.",
    "settings": {
@@ -3503,9 +3529,10 @@
    "id": "whisper.dawn",
    "kind": "voice",
    "bus": "voice",
+   "locale": "ru",
    "files": {
-    "ogg": "assets/audio/voice/whisper.ogg",
-    "m4a": "assets/audio/voice/whisper.m4a"
+    "ogg": "assets/audio/voice/ru/whisper.dawn.ogg",
+    "m4a": "assets/audio/voice/ru/whisper.dawn.m4a"
    },
    "sampleRate": 48000,
    "channels": 1,
@@ -3523,7 +3550,7 @@
     "ogg": 47830,
     "m4a": 47775
    },
-   "date": "2026-10-08",
+   "date": "2026-11-30",
    "tool": "Azure AI Speech neural TTS via speech-production skill (REST), finalized by tools/audio/make_voice.py",
    "text": "Светает. Отдохни, внученька. Ты хорошо держалась.",
    "settings": {
@@ -3549,6 +3576,1992 @@
    },
    "license": "Synthesized with Azure AI Speech neural TTS under the project's Azure subscription; Microsoft terms permit commercial use of synthesized output. Slice-only per Q40: release voices need PM approval (live voice or PM-approved synthesis).",
    "notes": "Slice-only synthetic voice (Q40): release needs PM approval."
+  },
+  {
+   "id": "whisper.tutorial.ramen",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.ramen.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.ramen.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 9.32,
+   "samples": 447360,
+   "loop": false,
+   "lufs": -20.3,
+   "truePeakDbtp": -2.7,
+   "samplePeakDbfs": -2.8,
+   "decodedSamples": {
+    "ogg": 447360,
+    "m4a": 447488
+   },
+   "bytes": {
+    "ogg": 89431,
+    "m4a": 77870
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Two Sorrows and a Joy — and there’s your ramen. Look: the little cloud is crying and laughing at once.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 1234,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+    "modelText": "(whispering softly and slowly)Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 9.6,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.858,
+      "transcript": "Two sorrows and a joy, and there's your ramen. Look, the little cloud is crying and laughing at once."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.374,
+      "transcript": "Two sorrows and a joy, and there's your ramen. Look, the little cloud is crying and laughing at once."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.522,
+      "transcript": "Two sorrows and a joy, and there's your ramen. Look, the little cloud is crying and laughing at once."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Two sorrows and a joy, and there's your ramen. Look, the little cloud is crying and laughing at once.",
+     "wer": 0.0,
+     "unvoicedShare": 0.859
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.listen",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.listen.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.listen.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 6.04,
+   "samples": 289920,
+   "loop": false,
+   "lufs": -20.2,
+   "truePeakDbtp": -3.1,
+   "samplePeakDbfs": -3.1,
+   "decodedSamples": {
+    "ogg": 289920,
+    "m4a": 290816
+   },
+   "bytes": {
+    "ogg": 59008,
+    "m4a": 50437
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Listen to the guest, dearie. Pick what to talk about yourself, and keep your tone pure.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 1234,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Listen to the guest, dearie. Pick what to talk about yourself, and keep your tone pure.",
+    "modelText": "(whispering softly and slowly)Listen to the guest, dearie. Pick what to talk about yourself, and keep your tone pure.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 6.56,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.746,
+      "transcript": "Listen to the guest, dearie. Pick what to talk about yourself and keep your tone pure."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.324,
+      "transcript": "Listen to the guest, dearie. Pick what to talk about yourself and keep your tone pure."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.664,
+      "transcript": "Listen to the guest, dearie. Pick what to talk about yourself and keep your tone pure."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Listen to the guest, dearie. Pick what to talk about yourself and keep your tone pure.",
+     "wer": 0.0,
+     "unvoicedShare": 0.762
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.cook",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.cook.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.cook.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 7.59,
+   "samples": 364320,
+   "loop": false,
+   "lufs": -20.3,
+   "truePeakDbtp": -2.5,
+   "samplePeakDbfs": -2.5,
+   "decodedSamples": {
+    "ogg": 364320,
+    "m4a": 364544
+   },
+   "bytes": {
+    "ogg": 72569,
+    "m4a": 63226
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Put the jar in the stove — it’ll cook by itself from there. Meanwhile, get on with something useful.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 1234,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Put the jar in the stove, it'll cook by itself from there. Meanwhile, get on with something useful.",
+    "modelText": "(whispering softly and slowly)Put the jar in the stove, it'll cook by itself from there. Meanwhile, get on with something useful.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 7.84,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.831,
+      "transcript": "Put the jar in the stove. It'll cook by itself from there. Meanwhile, get on with something useful."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.787,
+      "transcript": "Put the jar in the stove. It'll cook by itself from there. Meanwhile, get on with something useful."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.705,
+      "transcript": "Put the jar in the stove. It'll cook by itself from there. Meanwhile, get on with something useful."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Put the jar in the stove. It'll cook by itself from there. Meanwhile, get on with something useful.",
+     "wer": 0.0,
+     "unvoicedShare": 0.83
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.serve",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.serve.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.serve.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 8.46,
+   "samples": 406080,
+   "loop": false,
+   "lufs": -20.3,
+   "truePeakDbtp": -3.6,
+   "samplePeakDbfs": -3.7,
+   "decodedSamples": {
+    "ogg": 406080,
+    "m4a": 406528
+   },
+   "bytes": {
+    "ogg": 80697,
+    "m4a": 70363
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "It’s ready — carry it out while it’s piping hot. Served straight from the stove, it costs not a minute.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 7,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "It's ready, carry it out while it's piping hot. Served straight from the stove, it costs not a minute.",
+    "modelText": "(whispering softly and slowly)It's ready, carry it out while it's piping hot. Served straight from the stove, it costs not a minute.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 8.8,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.922,
+      "transcript": "It's ready. Carry it out while it's piping hot. Served straight from the stove. It costs not a minute."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.804,
+      "transcript": "It's ready. Carry it out while it's piping hot. Served straight from the stove. It costs not a minute."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.61,
+      "transcript": "It's ready. Carry it out while it's piping hot. Served straight from the stove. It costs not a minute."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "It's ready. Carry it out while it's piping hot. Served straight from the stove. It costs not a minute.",
+     "wer": 0.0,
+     "unvoicedShare": 0.808
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.clean",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.clean.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.clean.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 6.47,
+   "samples": 310560,
+   "loop": false,
+   "lufs": -20.4,
+   "truePeakDbtp": -2.4,
+   "samplePeakDbfs": -2.5,
+   "decodedSamples": {
+    "ogg": 310560,
+    "m4a": 311296
+   },
+   "bytes": {
+    "ogg": 63018,
+    "m4a": 54448
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "The guest has gone — tidy the seat. No one will sit down at a dirty table.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 99,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "The guest has gone, tidy the seat. No one will sit down at a dirty table.",
+    "modelText": "(whispering softly and slowly)The guest has gone, tidy the seat. No one will sit down at a dirty table.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 7.2,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.491,
+      "transcript": "The guest has gone. Tidy the seat. No one will sit down at a dirty table."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.637,
+      "transcript": "The guest has gone. Tidy the seat. No one will sit down at a dirty table."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.66,
+      "transcript": "The guest has gone. Tidy the seat. No one will sit down at a dirty table."
+     },
+     {
+      "seed": 99,
+      "wer": 0.0,
+      "unvoicedShare": 0.904,
+      "transcript": "The guest has gone. Tidy the seat. No one will sit down at a dirty table."
+     },
+     {
+      "seed": 2024,
+      "wer": 0.0,
+      "unvoicedShare": 0.464,
+      "transcript": "The guest has gone. Tidy the seat. No one will sit down at a dirty table."
+     },
+     {
+      "seed": 31337,
+      "wer": 0.0,
+      "unvoicedShare": 0.934,
+      "transcript": "The guest has gone. Tidy the seat. No one will sit down at a dirty table."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "The guest has gone. Tidy the seat. No one will sit down at a dirty table.",
+     "wer": 0.0,
+     "unvoicedShare": 0.903
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.core",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.core.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.core.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 5.6,
+   "samples": 268800,
+   "loop": false,
+   "lufs": -20.4,
+   "truePeakDbtp": -3.0,
+   "samplePeakDbfs": -3.0,
+   "decodedSamples": {
+    "ogg": 268800,
+    "m4a": 269312
+   },
+   "bytes": {
+    "ogg": 48346,
+    "m4a": 44112
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Don’t touch the last jar. That’s the core — without it, the guest goes hollow.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 42,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Don't touch the last jar. That's the core, without it, the guest goes hollow.",
+    "modelText": "(whispering softly and slowly)Don't touch the last jar. That's the core, without it, the guest goes hollow.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 6.08,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.071,
+      "unvoicedShare": 0.899,
+      "transcript": "Don't touch the last jar. That's the core. Without it, guest goes hollow."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.738,
+      "transcript": "Don't touch the last jar. That's the core. Without it, the guest goes hollow."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.878,
+      "transcript": "Don't touch the last jar. That's the core. Without it, the guest goes hollow."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Don't touch the last jar. That's the core. Without it, the guest goes hollow.",
+     "wer": 0.0,
+     "unvoicedShare": 0.879
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.heat",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.heat.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.heat.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 6.34,
+   "samples": 304320,
+   "loop": false,
+   "lufs": -20.3,
+   "truePeakDbtp": -2.7,
+   "samplePeakDbfs": -2.7,
+   "decodedSamples": {
+    "ogg": 304320,
+    "m4a": 305152
+   },
+   "bytes": {
+    "ogg": 60458,
+    "m4a": 52857
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "When the Heat runs out, go to Kupa. He’ll grumble, but he’ll stoke it up.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 1234,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "When the Heat runs out, go to Koopa. He'll grumble, but he'll stoke it up.",
+    "modelText": "(whispering softly and slowly)When the Heat runs out, go to Koopa. He'll grumble, but he'll stoke it up.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 6.56,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.808,
+      "transcript": "When the heat runs out, go to Koopa. He'll grumble, but he'll stoke it up."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.735,
+      "transcript": "When the heat runs out, go to Koopa. He'll grumble, but he'll stoke it up."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.762,
+      "transcript": "When the heat runs out, go to Koopa. He'll grumble, but he'll stoke it up."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "When the heat runs out, go to Koopa. He'll grumble, but he'll stoke it up.",
+     "wer": 0.0,
+     "unvoicedShare": 0.809
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice. Spoken text respelled for pronunciation: \"When the Heat runs out, go to Koopa. He'll grumble, but he'll stoke it up.\"."
+  },
+  {
+   "id": "whisper.tutorial.shelf",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.shelf.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.shelf.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 13.02,
+   "samples": 624960,
+   "loop": false,
+   "lufs": -20.3,
+   "truePeakDbtp": -3.5,
+   "samplePeakDbfs": -3.6,
+   "decodedSamples": {
+    "ogg": 624960,
+    "m4a": 625664
+   },
+   "bytes": {
+    "ogg": 122536,
+    "m4a": 107936
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "A shelf is no junk cupboard. What stands by the stove burns down; what stands far off ripens.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 1234,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "A shelf is no junk cupboard. What stands by the stove burns down; what stands far off ripens.",
+    "modelText": "(whispering softly and slowly)A shelf is no junk cupboard. What stands by the stove burns down; what stands far off ripens.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 17.12,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.875,
+      "transcript": "A shelf is no junk cupboard. What stands by the stove burns down. What stands far off ripens."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.52,
+      "transcript": "A shelf is no junk cupboard. What stands by the stove burns down. What stands far off ripens."
+     },
+     {
+      "seed": 42,
+      "wer": 0.222,
+      "unvoicedShare": 0.875,
+      "transcript": "a shelf is no junk cupboard what stands by the stove burns down what stands far off ripens We'll be right back."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "A shelf is no junk cupboard. What stands by the stove burns down. What stands far off ripens.",
+     "wer": 0.0,
+     "unvoicedShare": 0.873
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.door",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.door.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.door.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 4.55,
+   "samples": 218400,
+   "loop": false,
+   "lufs": -20.4,
+   "truePeakDbtp": -3.1,
+   "samplePeakDbfs": -3.1,
+   "decodedSamples": {
+    "ogg": 218400,
+    "m4a": 219136
+   },
+   "bytes": {
+    "ogg": 45295,
+    "m4a": 38935
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "No seats — the guest will wait at the door. But not for long.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 1234,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "No seats, the guest will wait at the door. But not for long.",
+    "modelText": "(whispering softly and slowly)No seats, the guest will wait at the door. But not for long.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 4.96,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.937,
+      "transcript": "No seats. The guest will wait at the door, but not for long."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.866,
+      "transcript": "No seats. The guest will wait at the door, but not for long."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.87,
+      "transcript": "No seats. The guest will wait at the door, but not for long."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "No seats. The guest will wait at the door, but not for long.",
+     "wer": 0.0,
+     "unvoicedShare": 0.937
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.tray",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.tray.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.tray.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 9.07,
+   "samples": 435360,
+   "loop": false,
+   "lufs": -20.2,
+   "truePeakDbtp": -3.0,
+   "samplePeakDbfs": -3.0,
+   "decodedSamples": {
+    "ogg": 435360,
+    "m4a": 436224
+   },
+   "bytes": {
+    "ogg": 85784,
+    "m4a": 75613
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "The tray is taken. Find the jar a place first, then go on listening.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 1234,
+    "cfg_value": 1.2,
+    "inference_timesteps": 10,
+    "spokenText": "The tray is taken. Find the jar a place first, then go on listening.",
+    "modelText": "(whispering softly and slowly)The tray is taken. Find the jar a place first, then go on listening.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 9.92,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.891,
+      "transcript": "The tray is taken. Find the jar a place first. Then go on listening."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.375,
+      "transcript": "The tray is taken. Find the jar a place first, then go on listening."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.628,
+      "transcript": "The tray is taken. Find the jar a place first, then go on listening."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "The tray is taken. Find the jar a place first. Then go on listening.",
+     "wer": 0.0,
+     "unvoicedShare": 0.891
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.farewell",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.farewell.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.farewell.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 7.84,
+   "samples": 376320,
+   "loop": false,
+   "lufs": -20.3,
+   "truePeakDbtp": -2.9,
+   "samplePeakDbfs": -3.0,
+   "decodedSamples": {
+    "ogg": 376320,
+    "m4a": 376832
+   },
+   "bytes": {
+    "ogg": 74711,
+    "m4a": 65465
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "It’s time I went into the clock, dearie. Someone has to hold the spring. I’m close by. Ticking.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 1234,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "It's time I went into the clock, dearie. Someone has to hold the spring. I'm close by. Ticking.",
+    "modelText": "(whispering softly and slowly)It's time I went into the clock, dearie. Someone has to hold the spring. I'm close by. Ticking.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 7.84,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.909,
+      "transcript": "It's time I went into the clock, dearie. Someone has to hold the spring. I'm close by, ticking."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.925,
+      "transcript": "It's time I went into the clock, dearie. Someone has to hold the spring. I'm close by. Ticking."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.91,
+      "transcript": "It's time I went into the clock, dearie. Someone has to hold the spring. I'm close by. Ticking."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "It's time I went into the clock, dearie. Someone has to hold the spring. I'm close by. Ticking.",
+     "wer": 0.0,
+     "unvoicedShare": 0.912
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.chimes",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.chimes.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.chimes.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 8.43,
+   "samples": 404640,
+   "loop": false,
+   "lufs": -20.4,
+   "truePeakDbtp": -2.4,
+   "samplePeakDbfs": -2.4,
+   "decodedSamples": {
+    "ogg": 404640,
+    "m4a": 405504
+   },
+   "bytes": {
+    "ogg": 78913,
+    "m4a": 70139
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Hear the chime? The wind has changed. From now on, the clock itself will tell you the hour of the night.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 99,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Hear the chime? The wind has changed. From now on, the clock itself will tell you the hour of the night.",
+    "modelText": "(whispering softly and slowly)Hear the chime? The wind has changed. From now on, the clock itself will tell you the hour of the night.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 9.6,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.648,
+      "transcript": "Hear the chime. The wind has changed. From now on, the clock itself will tell you the hour of the night."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.611,
+      "transcript": "Hear the chime? The wind has changed. From now on, the clock itself will tell you the hour of the night."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.655,
+      "transcript": "Hear the chime? The wind has changed. From now on, the clock itself will tell you the hour of the night."
+     },
+     {
+      "seed": 99,
+      "wer": 0.0,
+      "unvoicedShare": 0.895,
+      "transcript": "Hear the chime. The wind has changed. From now on, the clock itself will tell you the hour of the night."
+     },
+     {
+      "seed": 2024,
+      "wer": 0.0,
+      "unvoicedShare": 0.594,
+      "transcript": "Hear the chime? The wind has changed. From now on, the clock itself will tell you the hour of the night."
+     },
+     {
+      "seed": 31337,
+      "wer": 0.0,
+      "unvoicedShare": 0.687,
+      "transcript": "Hear the chime? The wind has changed. From now on, the clock itself will tell you the hour of the night."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Hear the chime. The wind has changed. From now on, the clock itself will tell you the hour of the night.",
+     "wer": 0.0,
+     "unvoicedShare": 0.897
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.sediment",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.sediment.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.sediment.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 8.16,
+   "samples": 391680,
+   "loop": false,
+   "lufs": -20.4,
+   "truePeakDbtp": -3.6,
+   "samplePeakDbfs": -3.6,
+   "decodedSamples": {
+    "ogg": 391680,
+    "m4a": 392192
+   },
+   "bytes": {
+    "ogg": 79714,
+    "m4a": 68216
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Sediment is no trouble. Burn it in the stove, and there’s your Heat. Or you can keep it for later.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 1234,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Sediment is no trouble. Burn it in the stove, and there's your Heat. Or you can keep it for later.",
+    "modelText": "(whispering softly and slowly)Sediment is no trouble. Burn it in the stove, and there's your Heat. Or you can keep it for later.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 8.16,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.961,
+      "transcript": "Sediment is no trouble. Burn it in the stove and there's your heat or you can keep it for later."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.697,
+      "transcript": "Sediment is no trouble. Burn it in the stove, and there's your heat. Or you can keep it for later."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.557,
+      "transcript": "Sediment is no trouble. Burn it in the stove and there's your heat, or you can keep it for later."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Sediment is no trouble. Burn it in the stove and there's your heat or you can keep it for later.",
+     "wer": 0.0,
+     "unvoicedShare": 0.963
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.hope",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.hope.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.hope.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 6.37,
+   "samples": 305760,
+   "loop": false,
+   "lufs": -20.4,
+   "truePeakDbtp": -1.7,
+   "samplePeakDbfs": -1.7,
+   "decodedSamples": {
+    "ogg": 305760,
+    "m4a": 306176
+   },
+   "bytes": {
+    "ogg": 61195,
+    "m4a": 54383
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Your Sorrow has settled into Hope. Hope isn’t taken, dearie. It’s aged.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 42,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Your Sorrow has settled into Hope. Hope isn't taken, dearie. It's aged.",
+    "modelText": "(whispering softly and slowly)Your Sorrow has settled into Hope. Hope isn't taken, dearie. It's aged.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 7.36,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.896,
+      "transcript": "Your sorrow has settled into hope. Hope isn't taken, dearie. It's aged."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.851,
+      "transcript": "Your sorrow has settled into hope. Hope isn't taken, dearie. It's aged."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.948,
+      "transcript": "Your sorrow has settled into hope. Hope isn't taken, dearie. It's aged."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Your sorrow has settled into hope. Hope isn't taken, dearie. It's aged.",
+     "wer": 0.0,
+     "unvoicedShare": 0.955
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.amber",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.amber.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.amber.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 7.48,
+   "samples": 359040,
+   "loop": false,
+   "lufs": -20.3,
+   "truePeakDbtp": -3.3,
+   "samplePeakDbfs": -3.3,
+   "decodedSamples": {
+    "ogg": 359040,
+    "m4a": 359424
+   },
+   "bytes": {
+    "ogg": 71508,
+    "m4a": 61446
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Joy has set into amber. It won’t spoil now — but it won’t suit every dish.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 1234,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Joy has set into amber. It won't spoil now, but it won't suit every dish.",
+    "modelText": "(whispering softly and slowly)Joy has set into amber. It won't spoil now, but it won't suit every dish.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 7.52,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.755,
+      "transcript": "Joy has set into amber. It won't spoil now, but it won't suit every dish."
+     },
+     {
+      "seed": 7,
+      "wer": 0.067,
+      "unvoicedShare": 0.646,
+      "transcript": "Joy has said into Amber, it won't spoil now, but it won't suit every dish."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.713,
+      "transcript": "Joy has set into amber. It won't spoil now, but it won't suit every dish."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Joy has set into amber. It won't spoil now, but it won't suit every dish.",
+     "wer": 0.0,
+     "unvoicedShare": 0.758
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.tutorial.nameless",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.tutorial.nameless.ogg",
+    "m4a": "assets/audio/voice/en/whisper.tutorial.nameless.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 8.42,
+   "samples": 404160,
+   "loop": false,
+   "lufs": -20.3,
+   "truePeakDbtp": -2.2,
+   "samplePeakDbfs": -2.2,
+   "decodedSamples": {
+    "ogg": 404160,
+    "m4a": 404480
+   },
+   "bytes": {
+    "ogg": 78539,
+    "m4a": 70427
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Hush… That’s the Nameless Guest. You needn’t feed him. Only, while he’s here, time melts faster.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 7,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Hush... That's the Nameless Guest. You needn't feed him. Only, while he's here, time melts faster.",
+    "modelText": "(whispering softly and slowly)Hush... That's the Nameless Guest. You needn't feed him. Only, while he's here, time melts faster.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 9.6,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.882,
+      "transcript": "Hush, that's the nameless guest. You needn't feed him. Only while he's here, time melts faster."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.938,
+      "transcript": "Hush. That's the nameless guest. You needn't feed him. Only, while he's here, time melts faster."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.632,
+      "transcript": "Hush. That's the nameless guest. You needn't feed him. Only, while he's here, time melts faster."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Hush. That's the nameless guest. You needn't feed him. Only, while he's here, time melts faster.",
+     "wer": 0.0,
+     "unvoicedShare": 0.941
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.cuckoo.recipe",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.cuckoo.recipe.ogg",
+    "m4a": "assets/audio/voice/en/whisper.cuckoo.recipe.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 5.62,
+   "samples": 269760,
+   "loop": false,
+   "lufs": -20.4,
+   "truePeakDbtp": -1.8,
+   "samplePeakDbfs": -1.8,
+   "decodedSamples": {
+    "ogg": 269760,
+    "m4a": 270336
+   },
+   "bytes": {
+    "ogg": 53657,
+    "m4a": 47103
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Cuckoo… You have all you need on the shelf for that order. Have a look.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 7,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Cuckoo... You have all you need on the shelf for that order. Have a look.",
+    "modelText": "(whispering softly and slowly)Cuckoo... You have all you need on the shelf for that order. Have a look.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 5.92,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.733,
+      "transcript": "Cuckoo, you have all you need on the shelf for that order. Have a look."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.953,
+      "transcript": "Cuckoo, you have all you need on the shelf for that order. Have a look."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.669,
+      "transcript": "Cuckoo? You have all you need on the shelf for that order. Have a look."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Cuckoo, you have all you need on the shelf for that order. Have a look.",
+     "wer": 0.0,
+     "unvoicedShare": 0.953
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.cuckoo.serve",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.cuckoo.serve.ogg",
+    "m4a": "assets/audio/voice/en/whisper.cuckoo.serve.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 4.61,
+   "samples": 221280,
+   "loop": false,
+   "lufs": -20.3,
+   "truePeakDbtp": -3.6,
+   "samplePeakDbfs": -3.6,
+   "decodedSamples": {
+    "ogg": 221280,
+    "m4a": 222208
+   },
+   "bytes": {
+    "ogg": 46231,
+    "m4a": 38749
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Cuckoo… The dish is ready. Carry it out while it’s hot.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 42,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Cuckoo... The dish is ready. Carry it out while it's hot.",
+    "modelText": "(whispering softly and slowly)Cuckoo... The dish is ready. Carry it out while it's hot.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 5.44,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.771,
+      "transcript": "Cuckoo, the dish is ready. Carry it out while it's hot."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.792,
+      "transcript": "Cuckoo, the dish is ready. Carry it out while it's hot."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.817,
+      "transcript": "Cuckoo, the dish is ready. Carry it out while it's hot."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Cuckoo, the dish is ready. Carry it out while it's hot.",
+     "wer": 0.0,
+     "unvoicedShare": 0.825
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.cuckoo.listen",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.cuckoo.listen.ogg",
+    "m4a": "assets/audio/voice/en/whisper.cuckoo.listen.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 3.98,
+   "samples": 191040,
+   "loop": false,
+   "lufs": -20.6,
+   "truePeakDbtp": -1.5,
+   "samplePeakDbfs": -1.6,
+   "decodedSamples": {
+    "ogg": 191040,
+    "m4a": 191488
+   },
+   "bytes": {
+    "ogg": 38409,
+    "m4a": 33890
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Cuckoo… Talk to the guest — they have what you need.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 7,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Cuckoo... Talk to the guest, they have what you need.",
+    "modelText": "(whispering softly and slowly)Cuckoo... Talk to the guest, they have what you need.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 4.48,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.795,
+      "transcript": "Cuckoo, talk to the guest. They have what you need."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.883,
+      "transcript": "Cuckoo, talk to the guest. They have what you need."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.781,
+      "transcript": "Cuckoo, talk to the guest. They have what you need."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Cuckoo, talk to the guest. They have what you need.",
+     "wer": 0.0,
+     "unvoicedShare": 0.888
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.cuckoo.wait",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.cuckoo.wait.ogg",
+    "m4a": "assets/audio/voice/en/whisper.cuckoo.wait.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 5.0,
+   "samples": 240000,
+   "loop": false,
+   "lufs": -20.4,
+   "truePeakDbtp": -3.8,
+   "samplePeakDbfs": -3.8,
+   "decodedSamples": {
+    "ogg": 240000,
+    "m4a": 240640
+   },
+   "bytes": {
+    "ogg": 49754,
+    "m4a": 42160
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Cuckoo… Better to wait now. Let the stove finish cooking.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 42,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Cuckoo... Better to wait now. Let the stove finish cooking.",
+    "modelText": "(whispering softly and slowly)Cuckoo... Better to wait now. Let the stove finish cooking.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 5.12,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.675,
+      "transcript": "Cuckoo, better to wait now. Let the stove finish cooking."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.216,
+      "transcript": "Cuckoo better to wait now let the stove finish cooking"
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.865,
+      "transcript": "Cuckoo, better to wait now. Let the stove finish cooking."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Cuckoo, better to wait now. Let the stove finish cooking.",
+     "wer": 0.0,
+     "unvoicedShare": 0.868
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.cuckoo.risk",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.cuckoo.risk.ogg",
+    "m4a": "assets/audio/voice/en/whisper.cuckoo.risk.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 4.88,
+   "samples": 234240,
+   "loop": false,
+   "lufs": -20.4,
+   "truePeakDbtp": -2.5,
+   "samplePeakDbfs": -2.5,
+   "decodedSamples": {
+    "ogg": 234240,
+    "m4a": 234496
+   },
+   "bytes": {
+    "ogg": 47943,
+    "m4a": 41164
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Cuckoo… Trouble is close, dearie. Look at what I’ve lit up for you.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 42,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Cuckoo... Trouble is close, dearie. Look at what I've lit up for you.",
+    "modelText": "(whispering softly and slowly)Cuckoo... Trouble is close, dearie. Look at what I've lit up for you.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 7.68,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.752,
+      "transcript": "Cuckoo, trouble is close, dearie. Look at what I've lit up for you."
+     },
+     {
+      "seed": 7,
+      "wer": 0.077,
+      "unvoicedShare": 0.85,
+      "transcript": "Cuckoo. Trouble is closed, dearie. Look at what I've lit up for you."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.784,
+      "transcript": "Cuckoo. Trouble is close, dearie. Look at what I've lit up for you."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Cuckoo, trouble is close, dearie. Look at what I've lit up for you.",
+     "wer": 0.0,
+     "unvoicedShare": 0.792
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.cuckoo.none",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.cuckoo.none.ogg",
+    "m4a": "assets/audio/voice/en/whisper.cuckoo.none.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 5.44,
+   "samples": 261120,
+   "loop": false,
+   "lufs": -20.4,
+   "truePeakDbtp": -3.3,
+   "samplePeakDbfs": -3.6,
+   "decodedSamples": {
+    "ogg": 261120,
+    "m4a": 261120
+   },
+   "bytes": {
+    "ogg": 51460,
+    "m4a": 45655
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Cuckoo… You can see it all yourself. Do as your heart tells you.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 7,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Cuckoo... You can see it all yourself. Do as your heart tells you.",
+    "modelText": "(whispering softly and slowly)Cuckoo... You can see it all yourself. Do as your heart tells you.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 5.44,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.795,
+      "transcript": "Cuckoo, you can see it all yourself. Do as your heart tells you."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.949,
+      "transcript": "Cuckoo, you can see it all yourself. Do as your heart tells you."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.912,
+      "transcript": "Cuckoo, you can see it all yourself. Do as your heart tells you."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Cuckoo, you can see it all yourself. Do as your heart tells you.",
+     "wer": 0.0,
+     "unvoicedShare": 0.95
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.thread.lost",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.thread.lost.ogg",
+    "m4a": "assets/audio/voice/en/whisper.thread.lost.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 4.94,
+   "samples": 237120,
+   "loop": false,
+   "lufs": -20.5,
+   "truePeakDbtp": -3.0,
+   "samplePeakDbfs": -3.1,
+   "decodedSamples": {
+    "ogg": 237120,
+    "m4a": 237568
+   },
+   "bytes": {
+    "ogg": 46727,
+    "m4a": 41639
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Hush, dearie. One thread is not the whole ball of yarn.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 7,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Hush, dearie. One thread is not the whole ball of yarn.",
+    "modelText": "(whispering softly and slowly)Hush, dearie. One thread is not the whole ball of yarn.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 5.28,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.744,
+      "transcript": "Hush, dearie. One thread is not the whole ball of yarn."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.841,
+      "transcript": "Hush, dearie. One thread is not the whole ball of yarn."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.758,
+      "transcript": "Hush, dearie. One thread is not the whole ball of yarn."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Hush, dearie. One thread is not the whole ball of yarn.",
+     "wer": 0.0,
+     "unvoicedShare": 0.872
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.thread.last",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.thread.last.ogg",
+    "m4a": "assets/audio/voice/en/whisper.thread.last.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 7.8,
+   "samples": 374400,
+   "loop": false,
+   "lufs": -20.3,
+   "truePeakDbtp": -3.0,
+   "samplePeakDbfs": -3.0,
+   "decodedSamples": {
+    "ogg": 374400,
+    "m4a": 374784
+   },
+   "bytes": {
+    "ogg": 76420,
+    "m4a": 65246
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Just one thread is left. Keep it safe until the twelfth night — it’s for the pie.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 1234,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Just one thread is left. Keep it safe until the twelfth night, it's for the pie.",
+    "modelText": "(whispering softly and slowly)Just one thread is left. Keep it safe until the twelfth night, it's for the pie.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 8.32,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.911,
+      "transcript": "Just one thread is left. Keep it safe until the twelfth night. It's for the pie."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.795,
+      "transcript": "Just one thread is left. Keep it safe until the twelfth night. It's for the pie."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.826,
+      "transcript": "Just one thread is left. Keep it safe until the twelfth night. It's for the pie."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Just one thread is left. Keep it safe until the twelfth night. It's for the pie.",
+     "wer": 0.0,
+     "unvoicedShare": 0.91
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.keys.last",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.keys.last.ogg",
+    "m4a": "assets/audio/voice/en/whisper.keys.last.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 5.67,
+   "samples": 272160,
+   "loop": false,
+   "lufs": -20.4,
+   "truePeakDbtp": -2.4,
+   "samplePeakDbfs": -2.4,
+   "decodedSamples": {
+    "ogg": 272160,
+    "m4a": 272384
+   },
+   "bytes": {
+    "ogg": 55670,
+    "m4a": 47089
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "That’s your last little key, dearie. It ought to wind the clock on the twelfth night.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 42,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "That's your last little key, dearie. It ought to wind the clock on the twelfth night.",
+    "modelText": "(whispering softly and slowly)That's your last little key, dearie. It ought to wind the clock on the twelfth night.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 6.24,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.924,
+      "transcript": "That's your last little key, dearie. It ought to wind the clock on the twelfth night."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.93,
+      "transcript": "That's your last little key, dearie. It ought to wind the clock on the twelfth night."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.98,
+      "transcript": "That's your last little key, dearie. It ought to wind the clock on the twelfth night."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "That's your last little key, dearie. It ought to wind the clock on the twelfth night.",
+     "wer": 0.0,
+     "unvoicedShare": 0.979
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
+  },
+  {
+   "id": "whisper.dawn",
+   "kind": "voice",
+   "bus": "voice",
+   "locale": "en",
+   "files": {
+    "ogg": "assets/audio/voice/en/whisper.dawn.ogg",
+    "m4a": "assets/audio/voice/en/whisper.dawn.m4a"
+   },
+   "sampleRate": 48000,
+   "channels": 1,
+   "duration": 4.73,
+   "samples": 227040,
+   "loop": false,
+   "lufs": -20.3,
+   "truePeakDbtp": -3.1,
+   "samplePeakDbfs": -3.1,
+   "decodedSamples": {
+    "ogg": 227040,
+    "m4a": 227328
+   },
+   "bytes": {
+    "ogg": 44571,
+    "m4a": 38980
+   },
+   "date": "2026-12-01",
+   "tool": "VoxCPM2 2.0.3 (openbmb/VoxCPM2 @ 7936080, local CUDA inference) via tools/audio/make_voice_local.py; checked with local faster-whisper large-v3 (Systran, local CUDA)",
+   "text": "Dawn is breaking. Rest now, dearie. You held up well.",
+   "settings": {
+    "engine": "voxcpm 2.0.3, torch 2.8.0+cu128",
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "reference": {
+     "voice": "Elderly woman in her seventies, a kind grandmother, speaking entirely in a hushed breathy whisper with no vocal cord tone, airy and unvoiced, very quiet, close to the listener's ear, slow tender pace",
+     "text": "Two Sorrows and a Joy, and there's your ramen. Look: the little cloud is crying and laughing at once.",
+     "seed": 1234,
+     "sha256": "cd7a8253b429b8ec5580a5e506e5cd79b6fa6f8d3965e8acf195a7bd62461a6f"
+    },
+    "style": "whispering softly and slowly",
+    "seed": 1234,
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "spokenText": "Dawn is breaking. Rest now, dearie. You held up well.",
+    "modelText": "(whispering softly and slowly)Dawn is breaking. Rest now, dearie. You held up well.",
+    "post": "100 Hz high-pass; pauses (frames 32 dB below the peak frame) capped at 0.45s, lead 0.06s, tail 0.3s; -20.0 LUFS with a look-ahead limiter at -3.5 dBFS; encoded by build_voice.py",
+    "rawDurationSeconds": 5.12,
+    "candidates": [
+     {
+      "seed": 1234,
+      "wer": 0.0,
+      "unvoicedShare": 0.945,
+      "transcript": "Dawn is breaking. Rest now, dearie. You held up well."
+     },
+     {
+      "seed": 7,
+      "wer": 0.0,
+      "unvoicedShare": 0.593,
+      "transcript": "Dawn is breaking. Rest now, dearie. You held up well."
+     },
+     {
+      "seed": 42,
+      "wer": 0.0,
+      "unvoicedShare": 0.935,
+      "transcript": "Dawn is breaking. Rest now, dearie. You held up well."
+     }
+    ],
+    "finalCheck": {
+     "transcript": "Dawn is breaking. Rest now, dearie. You held up well.",
+     "wer": 0.0,
+     "unvoicedShare": 0.946
+    }
+   },
+   "license": "Synthesized locally with VoxCPM2 (openbmb/VoxCPM2, Apache-2.0 code and weights) from a voice designed for this project from a text description; no recording of a real person was used. Output owned by the project; commercial use permitted (Q05). Slice-only per Q40: release voices need PM approval.",
+   "notes": "AI-generated (synthetic) voice."
   },
   {
    "id": "murmur-kupa",

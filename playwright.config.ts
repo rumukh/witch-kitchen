@@ -7,7 +7,8 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   reporter: [['list']],
-  use: { baseURL: `http://localhost:${port}/`, viewport: { width: 1280, height: 720 }, trace: 'retain-on-failure' },
+  // The Russian specs read Russian UI text; english.spec.ts overrides the browser locale.
+  use: { baseURL: `http://localhost:${port}/`, viewport: { width: 1280, height: 720 }, locale: 'ru-RU', trace: 'retain-on-failure' },
   webServer: {
     command: `node scripts/serve-static.mjs dist/web ${port}`,
     port,

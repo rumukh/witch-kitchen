@@ -402,7 +402,7 @@ function actionBar(ctx: Ctx): HTMLElement {
   const s = ctx.state;
   const t = ctx.t;
   const ui = ctx.ui;
-  const bar = h('nav', { class: 'action-bar', 'data-target': 'actions', id: 'actions', 'aria-label': 'Действия' });
+  const bar = h('nav', { class: 'action-bar', 'data-target': 'actions', id: 'actions', 'aria-label': t('area.actions') });
   if (ui.mode !== 'normal') {
     const a: Action = ui.mode === 'experiment' ? { t: 'experiment', cells: ui.multi } : { t: 'condense', cells: ui.multi };
     bar.append(

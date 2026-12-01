@@ -7,11 +7,14 @@ import type { RuntimeEvent } from '@aegis/runtime';
 import type { GameState } from '../model/index.js';
 import type { App } from './app.js';
 import { h } from './dom.js';
+import { SOURCE_LOCALE } from './i18n.js';
 
 interface Cue {
   id: string;
   kind?: string;
   bus?: string;
+  /** Voice takes only: the text locale the line is spoken in (absent = source locale). */
+  locale?: string;
   files?: { ogg?: string; m4a?: string } | (string | { id?: string; ogg?: string; m4a?: string })[];
 }
 
@@ -29,6 +32,9 @@ export class AudioDirector {
   private assets: AudioAsset[] = [];
   private murmurs = new Map<string, string[]>();
   private available = new Set<string>();
+  /** Whisper takes: locale → line ID → file. */
+  private voices = new Map<string, Map<string, string>>();
+  private voicePack: string | null = null;
   private unlocked = false;
   private musicId: string | null = null;
   private ambienceId: string | null = null;
@@ -45,7 +51,15 @@ export class AudioDirector {
         const r = await fetch(`${base}manifest.json`, { cache: 'no-cache' });
         if (!r.ok) continue;
         const m = (await r.json()) as { cues?: Cue[] };
-        for (const c of m.cues ?? []) cues.set(c.id, { ...c, files: rebase(c.files, base) });
+        for (const c of m.cues ?? []) {
+          const files = rebase(c.files, base);
+          if (c.kind === 'voice') {
+            const src = files && !Array.isArray(files) ? (files.ogg ?? files.m4a) : undefined;
+            const locale = c.locale ?? SOURCE_LOCALE;
+            if (!this.voices.has(locale)) this.voices.set(locale, new Map());
+            if (src) this.voices.get(locale)!.set(c.id, src);
+          } else cues.set(c.id, { ...c, files });
+        }
       } catch {
         /* silent */
       }
@@ -69,8 +83,7 @@ export class AudioDirector {
 
   private build(): void {
     if (this.main || typeof AudioContext === 'undefined') return;
-    const lines = Object.entries(this.app.i18n.cat.whispers).map(([id, caption]) => ({ id, asset: id, caption }));
-    const pack = { id: PACK, revision: 'v1', assets: this.assets, lines: lines.filter((l) => this.available.has(l.asset)) };
+    const pack = { id: PACK, revision: 'v1', assets: this.assets, lines: [] };
     const mk = () =>
       createNarration({
         baseUrl: new URL('./', location.href).href,
@@ -82,7 +95,24 @@ export class AudioDirector {
     this.room = mk();
     this.uiBus = mk();
     for (const c of [this.main, this.room, this.uiBus]) c.registerPack(pack);
+    this.registerVoice();
     this.applyVolumes();
+  }
+
+  /** Whispers of the current locale form their own pack on the main controller (lines play there only). */
+  private registerVoice(): void {
+    if (!this.main) return;
+    if (this.voicePack) this.main.releasePack(this.voicePack);
+    const { locale, cat } = this.app.i18n;
+    const takes = this.voices.get(locale) ?? new Map<string, string>();
+    const lines = Object.entries(cat.whispers).filter(([id]) => takes.has(id)).map(([id, caption]) => ({ id, asset: id, caption }));
+    this.voicePack = `${PACK}-voice-${locale}`;
+    this.main.registerPack({ id: this.voicePack, revision: 'v1', assets: lines.map((l) => ({ id: l.asset, src: takes.get(l.asset)! })), lines });
+  }
+
+  /** Call after the text locale changed: swaps the whisper takes and their captions. */
+  setLocale(): void {
+    this.registerVoice();
   }
 
   async unlock(): Promise<void> {
@@ -191,8 +221,9 @@ export class AudioDirector {
   }
 
   whisper(key: string, text: string): void {
-    this.showCaption(`${this.app.t('caption.whisper')}: «${text}»`);
-    if (this.main && this.unlocked && this.available.has(key)) void this.main.playLine(PACK, key).catch(() => undefined);
+    const t = this.app.t;
+    this.showCaption(`${t('caption.whisper')}: ${t('caption.quote', { text })}`);
+    if (this.main && this.unlocked && this.voicePack && this.voices.get(this.app.i18n.locale)?.has(key)) void this.main.playLine(this.voicePack, key).catch(() => undefined);
   }
 
   murmur(speaker: string): void {

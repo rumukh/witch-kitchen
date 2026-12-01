@@ -69,6 +69,33 @@ Launch → new game → actions → quit → relaunch → continue: same tick an
 0 requests outside the packaged origin (every other request is blocked by the app).
 Window minimum 1280×720, F11 fullscreen, single-instance lock.
 
+## English localization (2026-11-30)
+
+- Texts: `content/locales/en` — 456 UI strings, 90 scenes (136 lines), 24 stories, 28 tutorial cards,
+  26 whispers and the listening dialogue (≈ 8,200 words), translated from the Russian originals with the
+  glossary in `docs/LOCALIZATION.md`. Nothing translatable is hard-coded any more (vow buttons, action-bar
+  label, quote marks, import error, boot screen). `tests/locales.test.ts` (12 tests) checks keys,
+  parameters, scene structure, voiced lines, tutorial anchors, leftover Cyrillic, plural rules and the
+  boot-locale rules. `npm test`: 51 tests pass.
+- Browser (`npm run e2e`, 6 tests): `e2e/english.spec.ts` — first run in an en-US browser is English;
+  the title-screen switch goes to Russian and back in place; night 1 is played through the UI; only English
+  whisper takes are fetched; switching to Russian from Settings mid-game rebuilds the screen; the choice
+  survives a reload. The Russian specs run with `locale: 'ru-RU'` and still pass.
+  Screens: `docs/screens/en-title.png`, `en-tavern-night1.png`, `en-day1.png`.
+- Desktop: fresh `npm run build:win` + `node scripts/smoke-electron.mjs` → PASS (English OS → English UI;
+  same tick and Heat after relaunch; 0 requests outside the app origin).
+- Voice: 26 English whispers synthesized locally with VoxCPM2 (`openbmb/VoxCPM2` @ `7936080`, Apache-2.0)
+  by `tools/audio/make_voice_local.py`: one designed elderly-whisper reference voice (approved by the owner
+  from an audition) cloned for every line, 3–6 seeds per line, chosen and re-checked offline on the
+  finished audio with faster-whisper large-v3: every take transcribes word for word, unvoiced share
+  0.76–0.98 (true whisper; the Russian takes are soft voiced speech, ≈ 0.4), −20.2…−20.6 LUFS,
+  true peak ≤ −1.5 dBTP. Per-take provenance: `assets/audio/manifest.json`, `docs/ASSET_PROVENANCE.md`.
+- Russian voice fix: every Russian whisper now has its own take. Before, the encoder collapsed IDs with dots,
+  so all 16 tutorial whispers played the «nameless» take, all 6 cuckoo whispers the «none» take and
+  `thread.lost` played `thread.last`; the takes were re-encoded from the original masters (no new synthesis).
+- Not covered: editorial review of the English text by a native speaker; a full listening pass over every
+  English take (automated checks only, plus the owner's audition); PM approval of synthetic voices (Q40).
+
 ## Known gaps and TODO stubs
 
 - Music: all requested cues delivered (audio batch 2, b993a78). `node scripts/probe-music.mjs`

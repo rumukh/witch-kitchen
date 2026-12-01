@@ -1,6 +1,8 @@
 # Крестец. Ведьмина кухня на границе миров — v1
 
-A cozy turn-based kitchen-of-feelings game on the AEGIS engine. Russian only (Q44).
+A cozy turn-based kitchen-of-feelings game on the AEGIS engine. Russian (source) and English
+(«Krestets: A Witch's Kitchen at the Edge of Worlds»); the language follows the browser on a first
+run and is switched in Settings or on the title screen — see `docs/LOCALIZATION.md`.
 
 ## Run and build
 
@@ -15,10 +17,10 @@ npm run build:win          # Electron portable Windows x64: dist/win/Krestets-wi
 Checks:
 
 ```powershell
-npm run typecheck; npm run lint; npm test          # rules, AEGIS host parity, replay
+npm run typecheck; npm run lint; npm test          # rules, AEGIS host parity, replay, locale parity
 npm run sim                                         # 10,000-seed sweeps → docs/reports/simulation-report.md
 npx tsx scripts/make-fixture.ts e2e/fixtures/night12.json 12; npx tsx scripts/make-fixture.ts e2e/fixtures/night10.json 10
-npm run e2e                                         # Playwright on dist/web (run build:web first)
+npm run e2e                                         # Playwright on dist/web (run build:web first); Russian specs + english.spec.ts
 node scripts/smoke-electron.mjs                     # packaged desktop: launch, play, quit, relaunch, resume
 npx tsx scripts/replay-report.ts <night-report.json> # DIAG-01 headless replay
 npx tsx sim/replay-seed.ts new_spring standard 42   # reproduce any sweep seed with a full trace
@@ -33,7 +35,7 @@ balance edit.
 |---|---|
 | `docs/GAME_RULES_V1.md` | authoritative rules contract (EN) |
 | `docs/DECISIONS_LOG.md` | build-team decisions closing remaining gaps |
-| `content/*.json` | all balance numbers; `content/locales/ru/*.json` all texts by stable key |
+| `content/*.json` | all balance numbers; `content/locales/<locale>/*.json` all texts by stable key (`ru` source, `en`; see `docs/LOCALIZATION.md`) |
 | `src/model` | pure deterministic rules (shared by the AEGIS host and the bots) |
 | `src/engine/adapter.ts` | AEGIS runtime adapter (typed commands, ticks as logical turns, events) |
 | `src/platform` | slots/profile/storage (IndexedDB on web, file storage on desktop), slot session, night report |

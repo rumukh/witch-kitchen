@@ -26,10 +26,24 @@ const [out] = await packager({
   asar: true,
   prune: false,
   appCopyright: 'Krestets authors',
-  win32metadata: { ProductName: 'Крестец', FileDescription: 'Крестец. Ведьмина кухня на границе миров', CompanyName: 'rumukh' },
+  win32metadata: { ProductName: 'Крестец · Krestets', FileDescription: 'Крестец. Ведьмина кухня на границе миров · Krestets: A Witch’s Kitchen at the Edge of Worlds', CompanyName: 'rumukh' },
 });
 for (const f of ['THIRD_PARTY_NOTICES.md']) if (existsSync(f)) cpSync(f, join(out, 'THIRD_PARTY_NOTICES.txt'));
-writeFileSync(join(out, 'README.txt'), 'Крестец. Ведьмина кухня на границе миров — Windows x64.\r\nЗапуск: Krestets.exe. Работает без интернета.\r\nСохранения: %APPDATA%\\Krestets\\saves (обновление игры их не трогает).\r\nF11 — полный экран.\r\n');
+writeFileSync(
+  join(out, 'README.txt'),
+  [
+    'Крестец. Ведьмина кухня на границе миров — Windows x64.',
+    'Запуск: Krestets.exe. Работает без интернета.',
+    'Сохранения: %APPDATA%\\Krestets\\saves (обновление игры их не трогает).',
+    'F11 — полный экран. Язык (русский / English) — в настройках или на титульном экране.',
+    '',
+    'Krestets: A Witch’s Kitchen at the Edge of Worlds — Windows x64.',
+    'Run Krestets.exe. Works offline.',
+    'Saves: %APPDATA%\\Krestets\\saves (game updates never touch them).',
+    'F11 toggles full screen. Language (English / русский): Settings or the title screen.',
+    '',
+  ].join('\r\n'),
+);
 mkdirSync('release', { recursive: true });
 rmSync('release/krestets-win-x64.zip', { force: true });
 execSync(`tar -a -c -f release/krestets-win-x64.zip -C "${out}" .`, { stdio: 'inherit' });

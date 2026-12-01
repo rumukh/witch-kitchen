@@ -82,7 +82,7 @@ export class Onboarding {
       const m = showModal(card.title, [
         h('p', {}, h('strong', {}, `${t('common.whatIsThis')}: `), card.what),
         h('p', {}, h('strong', {}, `${t('common.why')}: `), card.why),
-        card.whisper ? h('p', { class: 'whisper-caption' }, `«${this.app.i18n.cat.whispers[card.whisper]}»`) : null,
+        card.whisper ? h('p', { class: 'whisper-caption' }, t('caption.quote', { text: this.app.i18n.cat.whispers[card.whisper] ?? '' })) : null,
         h('div', { class: 'modal-actions' }, button(t('common.ok'), () => m.close(), { class: 'primary', 'data-testid': 'coach-ok' })),
       ].filter(Boolean) as Node[], { cls: 'coach', onClose: () => resolve() });
       m.dialog.dataset.card = id;

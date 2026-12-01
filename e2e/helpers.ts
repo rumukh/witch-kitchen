@@ -105,4 +105,15 @@ export async function playUntilDay(page: Page, night: number): Promise<string[]>
   throw new Error(`night ${night} did not finish: ${log.slice(-30).join(',')}`);
 }
 
-
+/** Answers dialogs until none has appeared for two quiet polls (cards can open a moment after a render). */
+export async function drain(page: Page) {
+  for (let quiet = 0, i = 0; i < 60 && quiet < 2; i++) {
+    if (await page.locator('dialog[open]').count()) {
+      quiet = 0;
+      await step(page);
+    } else {
+      quiet++;
+      await page.waitForTimeout(200);
+    }
+  }
+}

@@ -152,11 +152,11 @@ export async function playScenes(ctx0: Ctx): Promise<void> {
       await presentLines(ctx, `vow.${id}.offer`, lines.length ? lines : [{ s: def.giver, t: id }], (done) =>
         h('div', { class: 'vow-choice' },
           !def.tutorial && s.threads === 1 ? h('p', { class: 'warn' }, ctx.t('warn.lastThread')) : null,
-          button('Взяться за завет', () => {
+          button(ctx.t('vow.accept'), () => {
             accept = true;
             done();
           }, { class: 'primary', 'data-testid': 'vow-accept' }),
-          button('Отказаться', () => {
+          button(ctx.t('vow.decline'), () => {
             accept = false;
             done();
           }, { 'data-testid': 'vow-decline' }),
